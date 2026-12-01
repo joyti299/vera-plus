@@ -1285,7 +1285,7 @@ export default function App() {
         <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white border border-[#F1E3D8]">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-bold text-[#111111]">Protected • NYU Campus Zone</span>
+            <span className="text-xs font-bold text-[#111111]">Protected • Taylors Campus Zone</span>
           </div>
           <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FFF0E2] text-[#111111]">
             {contacts.length} Active
