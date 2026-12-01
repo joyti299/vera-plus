@@ -162,7 +162,7 @@ const INITIAL_ACTIVITIES = [
 const EMERGENCY_SERVICES = [
   {
     id: 's1',
-    name: 'NYU Campus Safety Command',
+    name: 'Taylors University Campus Safety Command',
     category: 'Campus Security',
     distance: '0.2 mi',
     eta: '3 min walk',
