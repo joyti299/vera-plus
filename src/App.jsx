@@ -1293,22 +1293,27 @@ export default function App() {
         </div>
 
         {sosActive && (
-          <Card
-            onClick={() => navigate('sos_confirm')}
-            className="bg-[#E11D48] text-white border-none animate-pulse"
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <ShieldAlert className="w-6 h-6 shrink-0" />
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-wider">SOS Alert Active</p>
-                  <p className="text-[11px] text-white/90">Tap to view live dispatch & check-ins</p>
-                </div>
-              </div>
-              <ChevronRight className="w-5 h-5" />
-            </div>
-          </Card>
-        )}
+  <Card
+    onClick={() => navigate('sos_confirm')}
+    className="border-none"
+    dark
+  >
+    <div className="flex items-center justify-between">
+      <div className="flex items-center gap-3">
+        <ShieldAlert className="w-6 h-6 shrink-0" />
+        <div>
+          <p className="text-xs font-extrabold uppercase tracking-wider">
+            SOS Alert Active
+          </p>
+          <p className="text-[11px] text-white/90">
+            Tap to view live dispatch & check-ins
+          </p>
+        </div>
+      </div>
+      <ChevronRight className="w-5 h-5" />
+    </div>
+  </Card>
+)}
 
         {activeJourney && !sosActive && (
           <Card onClick={() => navigate('journey')} pink>
