@@ -48,13 +48,13 @@ import {
 // DESIGN TOKENS & CONSTANTS
 // ============================================================================
 const COLORS = {
-  primaryPink: '#FF7900',
-  primaryBlack: '#111111',
-  lightPink: '#FFF0E2',
+  primaryPink: '#FF6B2B',
+  primaryBlack: '#1E293B',
+  lightPink: '#FFF3ED',
   white: '#FFFFFF',
-  bgOffWhite: '#FFFFFF',
-  textMuted: '#6B6B76',
-  borderSubtle: '#F1E3D8',
+  bgOffWhite: '#F8FAFC',
+  textMuted: '#64748B',
+  borderSubtle: '#E2E8F0',
 };
 
 const ALL_SCREENS = [
@@ -88,7 +88,7 @@ const INITIAL_CONTACTS = [
     isPrimary: true,
     autoShareSOS: true,
     liveShared: true,
-    avatarBg: '#FFF0E2',
+    avatarBg: '#FFF3ED',
     initials: 'EL',
     status: 'Online • Notified',
   },
@@ -162,7 +162,7 @@ const INITIAL_ACTIVITIES = [
 const EMERGENCY_SERVICES = [
   {
     id: 's1',
-    name: 'Taylors University Campus Safety Command',
+    name: 'NYU Campus Safety Command',
     category: 'Campus Security',
     distance: '0.2 mi',
     eta: '3 min walk',
@@ -272,12 +272,12 @@ const Button = ({
     lg: 'min-h-[54px] px-6 py-3.5 text-base gap-2.5',
   };
   const variants = {
-    primary: 'bg-[#FF7900] text-white hover:bg-[#E86C00] shadow-sm',
-    pink: 'bg-[#FF7900] text-white hover:bg-[#E86C00] shadow-sm font-bold',
-    softPink: 'bg-[#FFF0E2] text-[#111111] hover:bg-[#FFE1C7]',
-    outline: 'bg-white text-[#111111] border border-[#E4E4E8] hover:bg-[#FFFFFF]',
+    primary: 'bg-[#1E293B] text-white hover:bg-[#334155] shadow-sm',
+    pink: 'bg-[#FF6B2B] text-[#1E293B] hover:bg-[#EA571B] shadow-sm font-bold',
+    softPink: 'bg-[#FFF3ED] text-[#1E293B] hover:bg-[#FFE6D8]',
+    outline: 'bg-white text-[#1E293B] border border-[#CBD5E1] hover:bg-[#F8FAFC]',
     danger: 'bg-[#E11D48] text-white hover:bg-[#be123c] shadow-sm',
-    ghost: 'bg-transparent text-[#4A4A52] hover:bg-[#F3F3F6]',
+    ghost: 'bg-transparent text-[#475569] hover:bg-[#F1F5F9]',
   };
 
   return (
@@ -299,16 +299,16 @@ const Button = ({
 
 const Card = ({ children, className = '', onClick, dark = false, pink = false }) => {
   const bg = dark
-    ? 'bg-[#FF7900] text-white border-[#27272B]'
+    ? 'bg-[#1E293B] text-white border-[#334155]'
     : pink
-    ? 'bg-[#FFF0E2] text-[#111111] border-[#FF7900]/40'
-    : 'bg-white text-[#111111] border-[#F1E3D8]';
+    ? 'bg-[#FFF3ED] text-[#1E293B] border-[#FF6B2B]/40'
+    : 'bg-white text-[#1E293B] border-[#E2E8F0]';
 
   return (
     <div
       onClick={onClick}
       className={`rounded-[22px] border p-4 shadow-[0_4px_20px_-4px_rgba(17,17,17,0.05)] transition-all duration-200 ${bg} ${
-        onClick ? 'cursor-pointer active:scale-[0.99] hover:border-[#FF7900]' : ''
+        onClick ? 'cursor-pointer active:scale-[0.99] hover:border-[#FF6B2B]' : ''
       } ${className}`}
     >
       {children}
@@ -323,8 +323,8 @@ const ToggleSwitch = ({ checked, onChange, label, description }) => (
   >
     {(label || description) && (
       <div className="flex-1">
-        {label && <p className="text-sm font-semibold text-[#111111]">{label}</p>}
-        {description && <p className="text-xs text-[#6B6B76] mt-0.5 leading-relaxed">{description}</p>}
+        {label && <p className="text-sm font-semibold text-[#1E293B]">{label}</p>}
+        {description && <p className="text-xs text-[#64748B] mt-0.5 leading-relaxed">{description}</p>}
       </div>
     )}
     <button
@@ -332,12 +332,12 @@ const ToggleSwitch = ({ checked, onChange, label, description }) => (
       role="switch"
       aria-checked={checked}
       className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-200 ${
-        checked ? 'bg-[#FF7900]' : 'bg-[#E2E2E8]'
+        checked ? 'bg-[#1E293B]' : 'bg-[#CBD5E1]'
       }`}
     >
       <span
         className={`inline-block h-5 w-5 transform rounded-full transition-transform duration-200 ${
-          checked ? 'translate-x-6 bg-[#FF7900]' : 'translate-x-1 bg-white shadow'
+          checked ? 'translate-x-6 bg-[#FF6B2B]' : 'translate-x-1 bg-white shadow'
         }`}
       />
     </button>
@@ -359,22 +359,22 @@ const InputField = ({
 
   return (
     <div className="space-y-1.5">
-      {label && <label className="block text-xs font-semibold text-[#111111] tracking-wide">{label}</label>}
+      {label && <label className="block text-xs font-semibold text-[#1E293B] tracking-wide">{label}</label>}
       <div className="relative flex items-center">
         {Icon && (
-          <Icon className="w-4 h-4 text-[#6B6B76] absolute left-3.5 pointer-events-none" />
+          <Icon className="w-4 h-4 text-[#64748B] absolute left-3.5 pointer-events-none" />
         )}
         <input
           type={inputType}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className={`w-full min-h-[48px] rounded-2xl bg-white border text-sm text-[#111111] placeholder-[#9E9EA9] transition-all outline-none ${
+          className={`w-full min-h-[48px] rounded-2xl bg-white border text-sm text-[#1E293B] placeholder-[#64748B] transition-all outline-none ${
             Icon ? 'pl-10' : 'pl-4'
           } ${showPasswordToggle ? 'pr-11' : 'pr-4'} ${
             error
               ? 'border-[#E11D48] focus:ring-2 focus:ring-[#E11D48]/20'
-              : 'border-[#E4E4E8] focus:border-[#111111] focus:ring-2 focus:ring-[#FF7900]/40'
+              : 'border-[#CBD5E1] focus:border-[#1E293B] focus:ring-2 focus:ring-[#FF6B2B]/40'
           }`}
         />
         {showPasswordToggle && (
@@ -382,7 +382,7 @@ const InputField = ({
             type="button"
             onClick={() => setVisible(!visible)}
             aria-label={visible ? 'Hide password' : 'Show password'}
-            className="absolute right-2 p-2 text-[#6B6B76] hover:text-[#111111] rounded-xl cursor-pointer"
+            className="absolute right-2 p-2 text-[#64748B] hover:text-[#1E293B] rounded-xl cursor-pointer"
           >
             {visible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
@@ -401,7 +401,7 @@ const InputField = ({
 const TopHeader = ({ title, subtitle, onBack, rightAction, dark = false }) => (
   <div
     className={`px-5 pt-2 pb-3 flex items-center justify-between gap-2 shrink-0 ${
-      dark ? 'text-white' : 'text-[#111111]'
+      dark ? 'text-white' : 'text-[#1E293B]'
     }`}
   >
     <div className="flex items-center gap-2.5 min-w-0">
@@ -412,7 +412,7 @@ const TopHeader = ({ title, subtitle, onBack, rightAction, dark = false }) => (
           className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors shrink-0 cursor-pointer ${
             dark
               ? 'bg-white/10 hover:bg-white/20 text-white'
-              : 'bg-white border border-[#F1E3D8] hover:bg-[#FFF0E2]/60 text-[#111111]'
+              : 'bg-white border border-[#E2E8F0] hover:bg-[#FFF3ED]/60 text-[#1E293B]'
           }`}
         >
           <ChevronLeft className="w-5 h-5" />
@@ -421,7 +421,7 @@ const TopHeader = ({ title, subtitle, onBack, rightAction, dark = false }) => (
       <div className="min-w-0">
         <h1 className="text-lg font-bold tracking-tight truncate">{title}</h1>
         {subtitle && (
-          <p className={`text-xs truncate ${dark ? 'text-white/65' : 'text-[#6B6B76]'}`}>
+          <p className={`text-xs truncate ${dark ? 'text-white/65' : 'text-[#64748B]'}`}>
             {subtitle}
           </p>
         )}
@@ -441,7 +441,7 @@ const BottomNav = ({ activeScreen, onNavigate, sosActive }) => {
   ];
 
   return (
-    <div className="bg-white/95 backdrop-blur-md border-t border-[#F1E3D8] px-3 pt-2 pb-5 shrink-0 z-20">
+    <div className="bg-white/95 backdrop-blur-md border-t border-[#E2E8F0] px-3 pt-2 pb-5 shrink-0 z-20">
       <div className="flex items-center justify-around">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -461,7 +461,7 @@ const BottomNav = ({ activeScreen, onNavigate, sosActive }) => {
               >
                 <div
                   className={`w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 group-active:scale-95 border-4 border-white ${
-                    sosActive ? 'bg-[#E11D48] animate-pulse' : 'bg-[#111111]'
+                    sosActive ? 'bg-[#E11D48] animate-pulse' : 'bg-[#1E293B]'
                   }`}
                 >
                   <Icon
@@ -469,7 +469,7 @@ const BottomNav = ({ activeScreen, onNavigate, sosActive }) => {
                     style={{ color: sosActive ? '#FFFFFF' : COLORS.primaryPink }}
                   />
                 </div>
-                <span className="text-[10px] font-bold mt-1 text-[#111111]">
+                <span className="text-[10px] font-bold mt-1 text-[#1E293B]">
                   {sosActive ? 'ACTIVE' : 'SOS'}
                 </span>
               </button>
@@ -481,18 +481,18 @@ const BottomNav = ({ activeScreen, onNavigate, sosActive }) => {
               key={item.id}
               onClick={() => onNavigate(item.id)}
               className={`min-w-[54px] min-h-[44px] flex flex-col items-center justify-center rounded-xl transition-colors cursor-pointer ${
-                isActive ? 'text-[#111111]' : 'text-[#8E8E98] hover:text-[#111111]'
+                isActive ? 'text-[#1E293B]' : 'text-[#64748B] hover:text-[#1E293B]'
               }`}
             >
               <div
                 className={`px-3 py-1 rounded-full transition-colors ${
-                  isActive ? 'bg-[#FFF0E2]' : 'bg-transparent'
+                  isActive ? 'bg-[#FFF3ED]' : 'bg-transparent'
                 }`}
               >
                 <Icon
                   className="w-5 h-5"
                   strokeWidth={isActive ? 2.4 : 1.9}
-                  style={{ color: isActive ? '#111111' : undefined }}
+                  style={{ color: isActive ? '#1E293B' : undefined }}
                 />
               </div>
               <span className={`text-[10px] mt-0.5 ${isActive ? 'font-bold' : 'font-medium'}`}>
@@ -519,7 +519,7 @@ const SimulatedMap = ({
   return (
     <div
       className={`relative w-full ${heightClass} rounded-[20px] overflow-hidden border select-none ${
-        dark ? 'bg-[#18181D] border-[#2C2C35]' : 'bg-[#F4F3F6] border-[#E8E8EE]'
+        dark ? 'bg-[#172233] border-[#334155]' : 'bg-[#F1F5F9] border-[#CBD5E1]'
       }`}
     >
       {/* Vector Street & Campus Grid */}
@@ -564,8 +564,8 @@ const SimulatedMap = ({
 
         {showRoute && (
           <>
-            <circle cx="95" cy="160" r="6" fill="#111111" stroke="#FFFFFF" strokeWidth="2" />
-            <circle cx="265" cy="50" r="7" fill="#FF7900" stroke="#111111" strokeWidth="2" />
+            <circle cx="95" cy="160" r="6" fill="#1E293B" stroke="#FFFFFF" strokeWidth="2" />
+            <circle cx="265" cy="50" r="7" fill="#FF6B2B" stroke="#1E293B" strokeWidth="2" />
           </>
         )}
       </svg>
@@ -580,10 +580,10 @@ const SimulatedMap = ({
 
       {/* User Live Position Marker */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-        <div className="px-2 py-0.5 rounded-full bg-[#FF7900] text-white text-[9px] font-bold mb-1 shadow">
+        <div className="px-2 py-0.5 rounded-full bg-[#1E293B] text-white text-[9px] font-bold mb-1 shadow">
           Maya (You)
         </div>
-        <div className="w-5 h-5 rounded-full bg-[#FF7900] border-[3px] border-[#111111] shadow-md" />
+        <div className="w-5 h-5 rounded-full bg-[#FF6B2B] border-[3px] border-[#1E293B] shadow-md" />
       </div>
 
       {/* Nearby Service Pins */}
@@ -597,8 +597,8 @@ const SimulatedMap = ({
             style={{ left: `${pin.coords.x}%`, top: `${pin.coords.y}%` }}
             className={`absolute -translate-x-1/2 -translate-y-1/2 px-2 py-1 rounded-full text-[9px] font-bold shadow-md transition-transform cursor-pointer flex items-center gap-1 ${
               isSelected
-                ? 'bg-[#FF7900] text-white scale-110 ring-2 ring-[#FF7900]'
-                : 'bg-white text-[#111111] border border-[#E4E4E8]'
+                ? 'bg-[#1E293B] text-[#C2410C] scale-110 ring-2 ring-[#FF6B2B]'
+                : 'bg-white text-[#1E293B] border border-[#CBD5E1]'
             }`}
           >
             <MapPin className="w-2.5 h-2.5 shrink-0" />
@@ -611,12 +611,12 @@ const SimulatedMap = ({
       <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
         <span
           className={`px-2.5 py-1 rounded-full text-[10px] font-semibold backdrop-blur-md ${
-            dark ? 'bg-black/70 text-white' : 'bg-white/90 text-[#111111]'
+            dark ? 'bg-black/70 text-white' : 'bg-white/90 text-[#1E293B]'
           } shadow-sm`}
         >
           40.7295° N, 73.9965° W • Simulated GPS
         </span>
-        <span className="px-2 py-1 rounded-full text-[10px] font-bold bg-[#FF7900] text-white">
+        <span className="px-2 py-1 rounded-full text-[10px] font-bold bg-[#1E293B] text-[#C2410C]">
           {mode === 'journey' ? 'Route Locked' : 'Safe Zone'}
         </span>
       </div>
@@ -756,7 +756,7 @@ export default function App() {
 
   // 1. SPLASH SCREEN
   const renderSplash = () => (
-    <div className="h-full flex flex-col justify-between bg-[#FF7900] text-white p-8 relative overflow-hidden">
+    <div className="h-full flex flex-col justify-between bg-[#1E293B] text-white p-8 relative overflow-hidden">
       <div
         className="absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-20 blur-3xl pointer-events-none"
         style={{ backgroundColor: COLORS.primaryPink }}
@@ -770,7 +770,7 @@ export default function App() {
         <span className="text-[10px] uppercase tracking-[0.2em] text-white/50 font-semibold">
           Personal Safety OS
         </span>
-        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/10 text-[#FF7900]">
+        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/10 text-[#C2410C]">
           v2.4 Prototype
         </span>
       </div>
@@ -810,24 +810,24 @@ export default function App() {
 
   // 2. WELCOME SCREEN
   const renderWelcome = () => (
-    <div className="h-full flex flex-col justify-between bg-[#FFFFFF] p-6 overflow-y-auto">
+    <div className="h-full flex flex-col justify-between bg-[#F8FAFC] p-6 overflow-y-auto">
       <div className="pt-2 flex items-center justify-between">
         <VeraLogo size="sm" />
         <button
           onClick={() => navigate('home', true)}
-          className="text-xs font-semibold text-[#6B6B76] hover:text-[#111111] px-3 py-1.5 rounded-full bg-white border border-[#F1E3D8] cursor-pointer"
+          className="text-xs font-semibold text-[#64748B] hover:text-[#1E293B] px-3 py-1.5 rounded-full bg-white border border-[#E2E8F0] cursor-pointer"
         >
           Skip to Demo →
         </button>
       </div>
 
       <div className="my-4">
-        <div className="rounded-[28px] bg-[#FF7900] p-6 text-white relative overflow-hidden shadow-lg">
+        <div className="rounded-[28px] bg-[#1E293B] p-6 text-white relative overflow-hidden shadow-lg">
           <div
             className="absolute -right-8 -top-8 w-36 h-36 rounded-full opacity-30"
             style={{ backgroundColor: COLORS.primaryPink }}
           />
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#FF7900] text-xs font-semibold mb-4">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#C2410C] text-xs font-semibold mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             <span>24/7 Campus & City Companion</span>
           </div>
@@ -840,7 +840,7 @@ export default function App() {
 
           <div className="mt-5 p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#FF7900] text-[#111111] flex items-center justify-center font-bold">
+              <div className="w-9 h-9 rounded-xl bg-[#FF6B2B] text-[#1E293B] flex items-center justify-center font-bold">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
@@ -886,14 +886,14 @@ export default function App() {
         title: 'One-Tap Emergency SOS & Live Telemetry',
         desc: 'Trigger a discreet or audible SOS alert in seconds. VERA+ packages your simulated GPS coordinates, battery level, and audio snapshot for your trusted circle.',
         icon: ShieldAlert,
-        cardBg: '#FFF0E2',
+        cardBg: '#FFF3ED',
       },
       {
         badge: '02 • Smart Commutes',
         title: 'Journey Safety & Arrival Timers',
         desc: 'Walking back from the library late? Set your destination and ETA. Your trusted contacts get notified the moment you arrive safely.',
         icon: Navigation,
-        cardBg: '#111111',
+        cardBg: '#1E293B',
         darkCard: true,
       },
       {
@@ -901,7 +901,7 @@ export default function App() {
         title: 'Trusted Circle & Safe Havens',
         desc: 'Keep family back home connected without constant texting, and locate 24/7 campus security, hospitals, and verified Safe Havens nearby.',
         icon: Users,
-        cardBg: '#FFF0E2',
+        cardBg: '#FFF3ED',
       },
     ];
 
@@ -909,11 +909,11 @@ export default function App() {
     const SlideIcon = current.icon;
 
     return (
-      <div className="h-full flex flex-col justify-between bg-[#FFFFFF] p-6">
+      <div className="h-full flex flex-col justify-between bg-[#F8FAFC] p-6">
         <div className="flex items-center justify-between pt-1">
           <button
             onClick={goBack}
-            className="w-10 h-10 rounded-full bg-white border border-[#F1E3D8] flex items-center justify-center cursor-pointer"
+            className="w-10 h-10 rounded-full bg-white border border-[#E2E8F0] flex items-center justify-center cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -923,14 +923,14 @@ export default function App() {
                 key={idx}
                 onClick={() => setOnboardingStep(idx)}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
-                  idx === onboardingStep ? 'w-7 bg-[#FF7900]' : 'w-2 bg-[#D6D6DF]'
+                  idx === onboardingStep ? 'w-7 bg-[#1E293B]' : 'w-2 bg-[#CBD5E1]'
                 }`}
               />
             ))}
           </div>
           <button
             onClick={() => navigate('signup')}
-            className="text-xs font-semibold text-[#6B6B76] hover:text-[#111111] px-2 py-1 cursor-pointer"
+            className="text-xs font-semibold text-[#64748B] hover:text-[#1E293B] px-2 py-1 cursor-pointer"
           >
             Skip
           </button>
@@ -938,26 +938,26 @@ export default function App() {
 
         <div className="my-auto py-4">
           <div
-            className="rounded-[28px] p-7 transition-all duration-300 shadow-sm border border-[#F1E3D8]"
+            className="rounded-[28px] p-7 transition-all duration-300 shadow-sm border border-[#E2E8F0]"
             style={{
               backgroundColor: current.cardBg,
-              color: current.darkCard ? '#FFFFFF' : '#111111',
+              color: current.darkCard ? '#FFFFFF' : '#1E293B',
             }}
           >
             <div
               className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-sm"
               style={{
-                backgroundColor: current.darkCard ? COLORS.white : COLORS.primaryPink,
+                backgroundColor: current.darkCard ? COLORS.primaryPink : COLORS.primaryBlack,
               }}
             >
               <SlideIcon
                 className="w-8 h-8"
-                style={{ color: current.darkCard ? COLORS.primaryPink : COLORS.white }}
+                style={{ color: current.darkCard ? COLORS.primaryBlack : COLORS.primaryPink }}
               />
             </div>
             <span
               className={`inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 ${
-                current.darkCard ? 'bg-white/10 text-[#FF7900]' : 'bg-white text-[#111111]'
+                current.darkCard ? 'bg-white/10 text-[#C2410C]' : 'bg-white text-[#1E293B]'
               }`}
             >
               {current.badge}
@@ -965,7 +965,7 @@ export default function App() {
             <h2 className="text-2xl font-extrabold leading-snug">{current.title}</h2>
             <p
               className={`text-sm mt-3 leading-relaxed ${
-                current.darkCard ? 'text-white/75' : 'text-[#4A4A52]'
+                current.darkCard ? 'text-white/75' : 'text-[#475569]'
               }`}
             >
               {current.desc}
@@ -1035,7 +1035,7 @@ export default function App() {
     };
 
     return (
-      <div className="h-full flex flex-col bg-[#FFFFFF]">
+      <div className="h-full flex flex-col bg-[#F8FAFC]">
         <TopHeader title="Create Account" subtitle="Join the VERA+ safety network" onBack={goBack} />
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-5 pb-6 space-y-3.5">
           <InputField
@@ -1080,12 +1080,12 @@ export default function App() {
             >
               <div
                 className={`w-5 h-5 rounded-md border flex items-center justify-center mt-0.5 shrink-0 transition-colors ${
-                  agreed ? 'bg-[#FF7900] border-[#FF7900]' : 'bg-white border-[#CFCFD8]'
+                  agreed ? 'bg-[#1E293B] border-[#1E293B]' : 'bg-white border-[#CBD5E1]'
                 }`}
               >
-                {agreed && <Check className="w-3.5 h-3.5 text-[#FF7900]" strokeWidth={3} />}
+                {agreed && <Check className="w-3.5 h-3.5 text-[#C2410C]" strokeWidth={3} />}
               </div>
-              <span className="text-xs text-[#4A4A52] leading-relaxed">
+              <span className="text-xs text-[#475569] leading-relaxed">
                 I agree to VERA+ Terms of Service & understand this prototype simulates emergency alerts.
               </span>
             </label>
@@ -1098,12 +1098,12 @@ export default function App() {
             <Button type="submit" variant="primary" size="lg" className="w-full" loading={loading}>
               Create VERA+ Account
             </Button>
-            <p className="text-center text-xs text-[#6B6B76]">
+            <p className="text-center text-xs text-[#64748B]">
               Already have an account?{' '}
               <button
                 type="button"
                 onClick={() => navigate('login')}
-                className="font-bold text-[#111111] underline cursor-pointer"
+                className="font-bold text-[#1E293B] underline cursor-pointer"
               >
                 Log In
               </button>
@@ -1138,13 +1138,13 @@ export default function App() {
     };
 
     return (
-      <div className="h-full flex flex-col bg-[#FFFFFF]">
+      <div className="h-full flex flex-col bg-[#F8FAFC]">
         <TopHeader title="Welcome Back" subtitle="Sign in to access your safety hub" onBack={goBack} />
         <form onSubmit={handleLogin} className="flex-1 overflow-y-auto px-5 pb-6 space-y-4">
-          <div className="p-4 rounded-2xl bg-[#FFF0E2] border border-[#FF7900]/40 flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-[#FFF3ED] border border-[#FF6B2B]/40 flex items-center justify-between">
             <div>
-              <p className="text-xs font-bold text-[#111111]">Demo Account Pre-filled</p>
-              <p className="text-[11px] text-[#4A4A52]">Tap Sign In below to enter dashboard</p>
+              <p className="text-xs font-bold text-[#1E293B]">Demo Account Pre-filled</p>
+              <p className="text-[11px] text-[#475569]">Tap Sign In below to enter dashboard</p>
             </div>
             <VeraLogo size="sm" />
           </div>
@@ -1170,7 +1170,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate('forgot_password')}
-              className="text-xs font-semibold text-[#111111] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#1E293B] hover:underline cursor-pointer"
             >
               Forgot Password?
             </button>
@@ -1180,12 +1180,12 @@ export default function App() {
             Sign In
           </Button>
 
-          <p className="text-center text-xs text-[#6B6B76] pt-2">
+          <p className="text-center text-xs text-[#64748B] pt-2">
             New to VERA+?{' '}
             <button
               type="button"
               onClick={() => navigate('signup')}
-              className="font-bold text-[#111111] underline cursor-pointer"
+              className="font-bold text-[#1E293B] underline cursor-pointer"
             >
               Create an account
             </button>
@@ -1218,13 +1218,13 @@ export default function App() {
     };
 
     return (
-      <div className="h-full flex flex-col bg-[#FFFFFF]">
+      <div className="h-full flex flex-col bg-[#F8FAFC]">
         <TopHeader title="Reset Password" subtitle="Recover account access" onBack={goBack} />
         <div className="flex-1 px-5 pt-2 pb-6">
           {!sent ? (
             <form onSubmit={handleReset} className="space-y-4">
               <Card>
-                <p className="text-xs text-[#4A4A52] leading-relaxed">
+                <p className="text-xs text-[#475569] leading-relaxed">
                   Enter the email address associated with your VERA+ profile. We will send a simulated recovery link to reset your password.
                 </p>
               </Card>
@@ -1243,12 +1243,12 @@ export default function App() {
             </form>
           ) : (
             <Card pink className="text-center p-6 space-y-4">
-              <div className="w-14 h-14 rounded-2xl bg-[#FF7900] text-white flex items-center justify-center mx-auto">
+              <div className="w-14 h-14 rounded-2xl bg-[#1E293B] text-[#C2410C] flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-7 h-7" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[#111111]">Check Your Inbox</h3>
-                <p className="text-xs text-[#4A4A52] mt-1.5 leading-relaxed">
+                <h3 className="text-base font-bold text-[#1E293B]">Check Your Inbox</h3>
+                <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
                   We sent a simulated password reset link to <span className="font-bold">{email}</span>.
                 </p>
               </div>
@@ -1269,25 +1269,25 @@ export default function App() {
       <div className="flex-1 overflow-y-auto px-5 pt-2 pb-6 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-xs text-[#6B6B76] font-medium">Good evening,</p>
-            <h1 className="text-xl font-extrabold text-[#111111] tracking-tight">{firstName}</h1>
+            <p className="text-xs text-[#64748B] font-medium">Good evening,</p>
+            <h1 className="text-xl font-extrabold text-[#1E293B] tracking-tight">{firstName}</h1>
           </div>
           <button
             onClick={() => navigate('notifications')}
-            className="relative w-10 h-10 rounded-full bg-white border border-[#F1E3D8] flex items-center justify-center cursor-pointer hover:bg-[#FFF0E2]/50"
+            className="relative w-10 h-10 rounded-full bg-white border border-[#E2E8F0] flex items-center justify-center cursor-pointer hover:bg-[#FFF3ED]/50"
             aria-label="Notifications"
           >
-            <Bell className="w-5 h-5 text-[#111111]" />
-            <span className="w-2 h-2 rounded-full bg-[#FF7900] absolute top-2.5 right-2.5" />
+            <Bell className="w-5 h-5 text-[#1E293B]" />
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2B] absolute top-2.5 right-2.5" />
           </button>
         </div>
 
-        <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white border border-[#F1E3D8]">
+        <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white border border-[#E2E8F0]">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-bold text-[#111111]">Protected • Taylors Campus Zone</span>
+            <span className="text-xs font-bold text-[#1E293B]">Protected • NYU Campus Zone</span>
           </div>
-          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FFF0E2] text-[#111111]">
+          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FFF3ED] text-[#1E293B]">
             {contacts.length} Active
           </span>
         </div>
@@ -1314,19 +1314,19 @@ export default function App() {
           <Card onClick={() => navigate('journey')} pink>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#FF7900] text-white flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#1E293B] text-[#C2410C] flex items-center justify-center">
                   <Navigation className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#111111]">
+                  <p className="text-xs font-bold text-[#1E293B]">
                     Active Journey → {activeJourney.dest}
                   </p>
-                  <p className="text-[11px] text-[#4A4A52]">
+                  <p className="text-[11px] text-[#475569]">
                     ETA {Math.ceil(activeJourney.secondsLeft / 60)} min remaining • Tap to manage
                   </p>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-[#111111]" />
+              <ChevronRight className="w-4 h-4 text-[#1E293B]" />
             </div>
           </Card>
         )}
@@ -1338,7 +1338,7 @@ export default function App() {
           />
           <div className="flex items-center justify-between gap-4">
             <div className="space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-[#FF7900] text-[10px] font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-[#C2410C] text-[10px] font-bold uppercase tracking-wider">
                 <Radio className="w-3 h-3" /> Instant Dispatch
               </span>
               <h2 className="text-lg font-extrabold text-white">Emergency SOS</h2>
@@ -1357,13 +1357,13 @@ export default function App() {
         </Card>
 
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6B76] mb-2.5">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[#64748B] mb-2.5">
             Safety Tools
           </h3>
           <div className="grid grid-cols-2 gap-3">
             <Card onClick={() => navigate('live_location')} className="p-3.5 space-y-2.5">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-[#FFF0E2] text-[#111111] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#FFF3ED] text-[#1E293B] flex items-center justify-center">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <span
@@ -1375,8 +1375,8 @@ export default function App() {
                 </span>
               </div>
               <div>
-                <p className="text-sm font-bold text-[#111111]">Live Location</p>
-                <p className="text-[11px] text-[#6B6B76] mt-0.5">
+                <p className="text-sm font-bold text-[#1E293B]">Live Location</p>
+                <p className="text-[11px] text-[#64748B] mt-0.5">
                   {isLiveSharing ? `Sharing (${shareDuration})` : 'Tap to share GPS'}
                 </p>
               </div>
@@ -1384,42 +1384,42 @@ export default function App() {
 
             <Card onClick={() => navigate('journey')} className="p-3.5 space-y-2.5">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-[#FF7900] text-white flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#1E293B] text-[#C2410C] flex items-center justify-center">
                   <Navigation className="w-5 h-5" />
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF0E2] text-[#111111]">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF3ED] text-[#1E293B]">
                   ETA
                 </span>
               </div>
               <div>
-                <p className="text-sm font-bold text-[#111111]">Journey Safety</p>
-                <p className="text-[11px] text-[#6B6B76] mt-0.5">Timed walk & check-in</p>
+                <p className="text-sm font-bold text-[#1E293B]">Journey Safety</p>
+                <p className="text-[11px] text-[#64748B] mt-0.5">Timed walk & check-in</p>
               </div>
             </Card>
 
             <Card onClick={() => navigate('contacts')} className="p-3.5 space-y-2.5">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-[#FFF0E2] text-[#111111] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#FFF3ED] text-[#1E293B] flex items-center justify-center">
                   <Users className="w-5 h-5" />
                 </div>
-                <span className="text-xs font-extrabold text-[#111111]">{contacts.length}</span>
+                <span className="text-xs font-extrabold text-[#1E293B]">{contacts.length}</span>
               </div>
               <div>
-                <p className="text-sm font-bold text-[#111111]">Trusted Circle</p>
-                <p className="text-[11px] text-[#6B6B76] mt-0.5">Family & campus RAs</p>
+                <p className="text-sm font-bold text-[#1E293B]">Trusted Circle</p>
+                <p className="text-[11px] text-[#64748B] mt-0.5">Family & campus RAs</p>
               </div>
             </Card>
 
             <Card onClick={() => navigate('nearby')} className="p-3.5 space-y-2.5">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-[#FFF0E2] text-[#111111] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#FFF3ED] text-[#1E293B] flex items-center justify-center">
                   <Compass className="w-5 h-5" />
                 </div>
-                <span className="text-[10px] font-bold text-[#6B6B76]">0.2 mi</span>
+                <span className="text-[10px] font-bold text-[#64748B]">0.2 mi</span>
               </div>
               <div>
-                <p className="text-sm font-bold text-[#111111]">Nearby Help</p>
-                <p className="text-[11px] text-[#6B6B76] mt-0.5">Police, ER & Safe Havens</p>
+                <p className="text-sm font-bold text-[#1E293B]">Nearby Help</p>
+                <p className="text-[11px] text-[#64748B] mt-0.5">Police, ER & Safe Havens</p>
               </div>
             </Card>
           </div>
@@ -1427,12 +1427,12 @@ export default function App() {
 
         <div>
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6B76]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
               Recent Activity
             </h3>
             <button
               onClick={() => navigate('activity')}
-              className="text-xs font-bold text-[#111111] hover:underline cursor-pointer"
+              className="text-xs font-bold text-[#1E293B] hover:underline cursor-pointer"
             >
               View All
             </button>
@@ -1445,7 +1445,7 @@ export default function App() {
                 className="p-3 flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-[#FFF0E2] text-[#111111] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#FFF3ED] text-[#1E293B] flex items-center justify-center shrink-0">
                     {act.type === 'journey' ? (
                       <CheckCircle2 className="w-4 h-4" />
                     ) : act.type === 'sos' ? (
@@ -1455,11 +1455,11 @@ export default function App() {
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#111111] truncate">{act.title}</p>
-                    <p className="text-[11px] text-[#6B6B76] truncate">{act.subtitle}</p>
+                    <p className="text-xs font-bold text-[#1E293B] truncate">{act.title}</p>
+                    <p className="text-[11px] text-[#64748B] truncate">{act.subtitle}</p>
                   </div>
                 </div>
-                <span className="text-[10px] font-semibold text-[#6B6B76] shrink-0">
+                <span className="text-[10px] font-semibold text-[#64748B] shrink-0">
                   {act.timestamp.split(',')[0]}
                 </span>
               </Card>
@@ -1498,7 +1498,7 @@ export default function App() {
     };
 
     return (
-      <div className="h-full flex flex-col justify-between bg-[#FF7900] text-white p-5">
+      <div className="h-full flex flex-col justify-between bg-[#1E293B] text-white p-5">
         <div className="flex items-center justify-between">
           <button
             onClick={goBack}
@@ -1506,7 +1506,7 @@ export default function App() {
           >
             <X className="w-5 h-5" />
           </button>
-          <span className="px-3 py-1 rounded-full bg-white/10 text-[#FF7900] text-xs font-bold">
+          <span className="px-3 py-1 rounded-full bg-white/10 text-[#C2410C] text-xs font-bold">
             SIMULATED SOS TRIGGER
           </span>
           <div className="w-10" />
@@ -1515,13 +1515,13 @@ export default function App() {
         <div className="flex flex-col items-center text-center my-auto">
           <div className="relative w-44 h-44 flex items-center justify-center">
             <div
-              className={`absolute inset-0 rounded-full border-4 border-[#FF7900]/30 ${
+              className={`absolute inset-0 rounded-full border-4 border-[#FF6B2B]/30 ${
                 !paused ? 'animate-ping' : ''
               }`}
             />
-            <div className="w-40 h-40 rounded-full bg-[#1C1C22] border-4 border-[#FF7900] flex flex-col items-center justify-center shadow-2xl">
+            <div className="w-40 h-40 rounded-full bg-[#1C1C22] border-4 border-[#FF6B2B] flex flex-col items-center justify-center shadow-2xl">
               <span className="text-5xl font-extrabold text-white">{countdown}</span>
-              <span className="text-[11px] uppercase tracking-widest text-[#FF7900] font-bold mt-1">
+              <span className="text-[11px] uppercase tracking-widest text-[#C2410C] font-bold mt-1">
                 {paused ? 'Paused' : 'Seconds'}
               </span>
             </div>
@@ -1543,7 +1543,7 @@ export default function App() {
             </button>
             <button
               onClick={triggerSOSNow}
-              className="px-4 py-2 rounded-full bg-[#FF7900] text-[#111111] text-xs font-extrabold cursor-pointer"
+              className="px-4 py-2 rounded-full bg-[#FF6B2B] text-[#1E293B] text-xs font-extrabold cursor-pointer"
             >
               Send Immediately
             </button>
@@ -1553,38 +1553,38 @@ export default function App() {
         <div className="space-y-2.5 bg-white/5 border border-white/10 rounded-2xl p-4">
           <div className="flex items-center justify-between text-xs">
             <span className="flex items-center gap-2 text-white/90">
-              <Users className="w-4 h-4 text-[#FF7900]" />
+              <Users className="w-4 h-4 text-[#C2410C]" />
               Notify Trusted Circle ({contacts.length})
             </span>
             <input
               type="checkbox"
               checked={sosNotifyContacts}
               onChange={(e) => setSosNotifyContacts(e.target.checked)}
-              className="accent-[#FF7900] w-4 h-4 cursor-pointer"
+              className="accent-[#FF6B2B] w-4 h-4 cursor-pointer"
             />
           </div>
           <div className="flex items-center justify-between text-xs">
             <span className="flex items-center gap-2 text-white/90">
-              <Volume2 className="w-4 h-4 text-[#FF7900]" />
+              <Volume2 className="w-4 h-4 text-[#C2410C]" />
               Sound Deterrent Alarm
             </span>
             <input
               type="checkbox"
               checked={sosLoudAlarm}
               onChange={(e) => setSosLoudAlarm(e.target.checked)}
-              className="accent-[#FF7900] w-4 h-4 cursor-pointer"
+              className="accent-[#FF6B2B] w-4 h-4 cursor-pointer"
             />
           </div>
           <div className="flex items-center justify-between text-xs">
             <span className="flex items-center gap-2 text-white/90">
-              <Radio className="w-4 h-4 text-[#FF7900]" />
+              <Radio className="w-4 h-4 text-[#C2410C]" />
               Stream Simulated Audio & GPS
             </span>
             <input
               type="checkbox"
               checked={sosShareAudio}
               onChange={(e) => setSosShareAudio(e.target.checked)}
-              className="accent-[#FF7900] w-4 h-4 cursor-pointer"
+              className="accent-[#FF6B2B] w-4 h-4 cursor-pointer"
             />
           </div>
 
@@ -1619,7 +1619,7 @@ export default function App() {
     };
 
     return (
-      <div className="h-full flex flex-col justify-between bg-[#FF7900] text-white p-5 overflow-y-auto relative">
+      <div className="h-full flex flex-col justify-between bg-[#1E293B] text-white p-5 overflow-y-auto relative">
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E11D48] text-white text-xs font-extrabold animate-pulse">
@@ -1644,7 +1644,7 @@ export default function App() {
           <SimulatedMap dark heightClass="h-36" />
 
           <div className="space-y-2">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF7900]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
               Live Delivery Status
             </p>
             {contacts.map((c) => (
@@ -1653,7 +1653,7 @@ export default function App() {
                 className="p-3 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-between"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-full bg-[#FF7900] text-[#111111] font-bold text-xs flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full bg-[#FF6B2B] text-[#1E293B] font-bold text-xs flex items-center justify-center">
                     {c.initials}
                   </div>
                   <div>
@@ -1696,13 +1696,13 @@ export default function App() {
 
         {confirmSafeModal && (
           <div className="absolute inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5 z-30">
-            <div className="bg-white text-[#111111] rounded-3xl p-6 w-full space-y-4 shadow-2xl">
-              <div className="w-12 h-12 rounded-2xl bg-[#FFF0E2] text-[#111111] flex items-center justify-center mx-auto">
+            <div className="bg-white text-[#1E293B] rounded-3xl p-6 w-full space-y-4 shadow-2xl">
+              <div className="w-12 h-12 rounded-2xl bg-[#FFF3ED] text-[#1E293B] flex items-center justify-center mx-auto">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div className="text-center">
                 <h3 className="text-lg font-extrabold">Confirm You Are Safe</h3>
-                <p className="text-xs text-[#6B6B76] mt-1">
+                <p className="text-xs text-[#64748B] mt-1">
                   This will end the active SOS broadcast and notify your contacts that you are safe.
                 </p>
               </div>
@@ -1771,7 +1771,7 @@ export default function App() {
           </Card>
 
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-[#6B6B76]">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
               Sharing Duration
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -1781,8 +1781,8 @@ export default function App() {
                   onClick={() => setShareDuration(dur)}
                   className={`py-2.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                     shareDuration === dur
-                      ? 'bg-[#FF7900] text-white border-[#FF7900]'
-                      : 'bg-white text-[#111111] border-[#E4E4E8]'
+                      ? 'bg-[#1E293B] text-[#C2410C] border-[#1E293B]'
+                      : 'bg-white text-[#1E293B] border-[#CBD5E1]'
                   }`}
                 >
                   {dur}
@@ -1792,22 +1792,22 @@ export default function App() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-[#6B6B76]">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
               Sharing With ({contacts.filter((c) => c.liveShared).length}/{contacts.length})
             </label>
-            <Card className="divide-y divide-[#F1E3D8] py-1">
+            <Card className="divide-y divide-[#E2E8F0] py-1">
               {contacts.map((contact) => (
                 <div key={contact.id} className="py-2.5 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div
-                      className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-[#111111]"
+                      className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-[#1E293B]"
                       style={{ backgroundColor: contact.avatarBg }}
                     >
                       {contact.initials}
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[#111111]">{contact.name}</p>
-                      <p className="text-[11px] text-[#6B6B76]">{contact.relationship}</p>
+                      <p className="text-xs font-bold text-[#1E293B]">{contact.name}</p>
+                      <p className="text-[11px] text-[#64748B]">{contact.relationship}</p>
                     </div>
                   </div>
                   <ToggleSwitch
@@ -1899,7 +1899,7 @@ export default function App() {
                       key={preset}
                       type="button"
                       onClick={() => setJourneyDest(preset)}
-                      className="px-2.5 py-1 rounded-full bg-[#FFF0E2] text-[#111111] text-[11px] font-semibold hover:bg-[#FF7900] transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-full bg-[#FFF3ED] text-[#1E293B] text-[11px] font-semibold hover:bg-[#FF6B2B] transition-colors cursor-pointer"
                     >
                       {preset}
                     </button>
@@ -1908,7 +1908,7 @@ export default function App() {
               </Card>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#6B6B76]">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                   Travel Mode
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -1926,8 +1926,8 @@ export default function App() {
                         onClick={() => setTransportMode(m.label)}
                         className={`p-3 rounded-2xl border flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                           active
-                            ? 'bg-[#FF7900] text-white border-[#FF7900]'
-                            : 'bg-white text-[#111111] border-[#E4E4E8]'
+                            ? 'bg-[#1E293B] text-[#C2410C] border-[#1E293B]'
+                            : 'bg-white text-[#1E293B] border-[#CBD5E1]'
                         }`}
                       >
                         <MIcon className="w-4 h-4" />
@@ -1939,7 +1939,7 @@ export default function App() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#6B6B76]">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                   Expected Arrival Timer
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -1950,8 +1950,8 @@ export default function App() {
                       onClick={() => setEtaMinutes(mins)}
                       className={`py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                         etaMinutes === mins
-                          ? 'bg-[#FFF0E2] text-[#111111] border-[#FF7900]'
-                          : 'bg-white text-[#6B6B76] border-[#E4E4E8]'
+                          ? 'bg-[#FFF3ED] text-[#1E293B] border-[#FF6B2B]'
+                          : 'bg-white text-[#64748B] border-[#CBD5E1]'
                       }`}
                     >
                       {mins} mins
@@ -1973,7 +1973,7 @@ export default function App() {
           ) : (
             <Card dark className="p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <span className="px-2.5 py-1 rounded-full bg-[#FF7900] text-[#111111] text-[10px] font-extrabold uppercase">
+                <span className="px-2.5 py-1 rounded-full bg-[#FF6B2B] text-[#1E293B] text-[10px] font-extrabold uppercase">
                   Journey in Progress • {activeJourney.mode}
                 </span>
                 <span className="text-xs text-white/70">Auto-SOS if overdue</span>
@@ -1984,7 +1984,7 @@ export default function App() {
                 <p className="text-4xl font-extrabold tracking-tight text-white mt-1 font-mono">
                   {formatSeconds(activeJourney.secondsLeft)}
                 </p>
-                <p className="text-xs text-[#FF7900] font-semibold mt-1">
+                <p className="text-xs text-[#C2410C] font-semibold mt-1">
                   {activeJourney.origin} → {activeJourney.dest}
                 </p>
               </div>
@@ -2055,7 +2055,7 @@ export default function App() {
           rightAction={
             <button
               onClick={() => navigate('add_contact')}
-              className="w-10 h-10 rounded-full bg-[#FF7900] text-white flex items-center justify-center shadow cursor-pointer"
+              className="w-10 h-10 rounded-full bg-[#1E293B] text-[#C2410C] flex items-center justify-center shadow cursor-pointer"
               aria-label="Add Contact"
             >
               <Plus className="w-5 h-5" />
@@ -2076,21 +2076,21 @@ export default function App() {
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <div
-                      className="w-11 h-11 rounded-2xl flex items-center justify-center font-extrabold text-sm text-[#111111]"
+                      className="w-11 h-11 rounded-2xl flex items-center justify-center font-extrabold text-sm text-[#1E293B]"
                       style={{ backgroundColor: contact.avatarBg }}
                     >
                       {contact.initials}
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <p className="text-sm font-bold text-[#111111]">{contact.name}</p>
+                        <p className="text-sm font-bold text-[#1E293B]">{contact.name}</p>
                         {contact.isPrimary && (
-                          <span className="px-2 py-0.5 rounded-full bg-[#FFF0E2] text-[#111111] text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded-full bg-[#FFF3ED] text-[#1E293B] text-[10px] font-bold">
                             Primary
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-[#6B6B76]">
+                      <p className="text-xs text-[#64748B]">
                         {contact.relationship} • {contact.phone}
                       </p>
                     </div>
@@ -2099,24 +2099,24 @@ export default function App() {
                   <button
                     onClick={() => togglePrimary(contact.id)}
                     aria-label="Toggle primary status"
-                    className="p-2 rounded-xl hover:bg-[#FFFFFF] cursor-pointer"
+                    className="p-2 rounded-xl hover:bg-[#F8FAFC] cursor-pointer"
                   >
                     <Star
                       className="w-4 h-4"
                       fill={contact.isPrimary ? COLORS.primaryPink : 'none'}
-                      style={{ color: contact.isPrimary ? COLORS.primaryPink : '#9E9EA9' }}
+                      style={{ color: contact.isPrimary ? COLORS.primaryPink : '#64748B' }}
                     />
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-[#F1E3D8]">
+                <div className="flex items-center justify-between pt-2 border-t border-[#E2E8F0]">
                   <span className="text-[11px] font-medium text-emerald-700">
                     ● {contact.status}
                   </span>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => showToast(`Simulated safety ping sent to ${contact.name}`)}
-                      className="px-3 py-1.5 rounded-xl bg-[#FFF0E2] text-[#111111] text-xs font-bold hover:bg-[#FF7900] transition-colors cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-[#FFF3ED] text-[#1E293B] text-xs font-bold hover:bg-[#FF6B2B] transition-colors cursor-pointer"
                     >
                       Ping OK
                     </button>
@@ -2124,7 +2124,7 @@ export default function App() {
                       onClick={() =>
                         setSimulatedCallModal({ name: contact.name, number: contact.phone })
                       }
-                      className="px-3 py-1.5 rounded-xl bg-[#FF7900] text-white text-xs font-bold cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-[#1E293B] text-white text-xs font-bold cursor-pointer"
                     >
                       Call
                     </button>
@@ -2182,7 +2182,7 @@ export default function App() {
         isPrimary,
         autoShareSOS,
         liveShared: true,
-        avatarBg: '#FFF0E2',
+        avatarBg: '#FFF3ED',
         initials: initials || 'VC',
         status: 'Verified • Ready',
       };
@@ -2210,7 +2210,7 @@ export default function App() {
           />
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-[#111111]">Relationship</label>
+            <label className="block text-xs font-semibold text-[#1E293B]">Relationship</label>
             <div className="grid grid-cols-4 gap-1.5">
               {['Mother', 'Father', 'Roommate', 'Friend'].map((rel) => (
                 <button
@@ -2219,8 +2219,8 @@ export default function App() {
                   onClick={() => setRelationship(rel)}
                   className={`py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                     relationship === rel
-                      ? 'bg-[#FF7900] text-white border-[#FF7900]'
-                      : 'bg-white text-[#111111] border-[#E4E4E8]'
+                      ? 'bg-[#1E293B] text-[#C2410C] border-[#1E293B]'
+                      : 'bg-white text-[#1E293B] border-[#CBD5E1]'
                   }`}
                 >
                   {rel}
@@ -2248,7 +2248,7 @@ export default function App() {
             icon={MessageSquare}
           />
 
-          <Card className="divide-y divide-[#F1E3D8] py-1">
+          <Card className="divide-y divide-[#E2E8F0] py-1">
             <ToggleSwitch
               checked={isPrimary}
               onChange={setIsPrimary}
@@ -2296,8 +2296,8 @@ export default function App() {
                 onClick={() => setCategory(cat)}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                   category === cat
-                    ? 'bg-[#FF7900] text-white'
-                    : 'bg-white text-[#4A4A52] border border-[#E4E4E8]'
+                    ? 'bg-[#1E293B] text-[#C2410C]'
+                    : 'bg-white text-[#475569] border border-[#CBD5E1]'
                 }`}
               >
                 {cat}
@@ -2319,20 +2319,20 @@ export default function App() {
                 <Card
                   key={srv.id}
                   onClick={() => setSelectedService(srv)}
-                  className={isSelected ? 'border-[#111111] ring-1 ring-[#111111]' : ''}
+                  className={isSelected ? 'border-[#1E293B] ring-1 ring-[#1E293B]' : ''}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="inline-block px-2 py-0.5 rounded-full bg-[#FFF0E2] text-[#111111] text-[10px] font-bold mb-1">
+                      <span className="inline-block px-2 py-0.5 rounded-full bg-[#FFF3ED] text-[#1E293B] text-[10px] font-bold mb-1">
                         {srv.category} • {srv.distance}
                       </span>
-                      <h3 className="text-sm font-bold text-[#111111]">{srv.name}</h3>
-                      <p className="text-xs text-[#6B6B76] mt-0.5">{srv.address}</p>
+                      <h3 className="text-sm font-bold text-[#1E293B]">{srv.name}</h3>
+                      <p className="text-xs text-[#64748B] mt-0.5">{srv.address}</p>
                     </div>
                     <span className="text-xs font-bold text-emerald-700 shrink-0">24/7</span>
                   </div>
 
-                  <div className="flex items-center gap-2 mt-3 pt-2.5 border-t border-[#F1E3D8]">
+                  <div className="flex items-center gap-2 mt-3 pt-2.5 border-t border-[#E2E8F0]">
                     <Button
                       variant="softPink"
                       size="sm"
@@ -2394,8 +2394,8 @@ export default function App() {
                 onClick={() => setFilter(tab.id)}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                   filter === tab.id
-                    ? 'bg-[#FF7900] text-white'
-                    : 'bg-white text-[#4A4A52] border border-[#E4E4E8]'
+                    ? 'bg-[#1E293B] text-[#C2410C]'
+                    : 'bg-white text-[#475569] border border-[#CBD5E1]'
                 }`}
               >
                 {tab.label}
@@ -2415,8 +2415,8 @@ export default function App() {
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                         item.type === 'sos'
-                          ? 'bg-[#FF7900] text-white'
-                          : 'bg-[#FFF0E2] text-[#111111]'
+                          ? 'bg-[#1E293B] text-[#C2410C]'
+                          : 'bg-[#FFF3ED] text-[#1E293B]'
                       }`}
                     >
                       {item.type === 'journey' ? (
@@ -2428,17 +2428,17 @@ export default function App() {
                       )}
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[#111111]">{item.title}</p>
-                      <p className="text-[11px] text-[#6B6B76]">{item.subtitle}</p>
+                      <p className="text-xs font-bold text-[#1E293B]">{item.title}</p>
+                      <p className="text-[11px] text-[#64748B]">{item.subtitle}</p>
                     </div>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#F1E3D8] text-[10px] font-bold text-[#111111]">
+                  <span className="px-2 py-0.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[10px] font-bold text-[#1E293B]">
                     {item.status}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-[10px] text-[#8E8E98] pt-1">
+                <div className="flex items-center justify-between text-[10px] text-[#64748B] pt-1">
                   <span>{item.timestamp}</span>
-                  <span className="font-semibold text-[#111111]">Tap for details →</span>
+                  <span className="font-semibold text-[#1E293B]">Tap for details →</span>
                 </div>
               </Card>
             ))}
@@ -2474,17 +2474,17 @@ export default function App() {
           rightAction={
             <button
               onClick={() => navigate('settings')}
-              className="w-10 h-10 rounded-full bg-white border border-[#F1E3D8] flex items-center justify-center cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white border border-[#E2E8F0] flex items-center justify-center cursor-pointer"
               aria-label="Settings"
             >
-              <Settings className="w-5 h-5 text-[#111111]" />
+              <Settings className="w-5 h-5 text-[#1E293B]" />
             </button>
           }
         />
         <div className="flex-1 overflow-y-auto px-5 pb-6 space-y-4">
           <Card dark className="p-5">
             <div className="flex items-center gap-3.5">
-              <div className="w-14 h-14 rounded-2xl bg-[#FF7900] text-[#111111] font-extrabold text-lg flex items-center justify-center">
+              <div className="w-14 h-14 rounded-2xl bg-[#FF6B2B] text-[#1E293B] font-extrabold text-lg flex items-center justify-center">
                 {user.name
                   .split(' ')
                   .map((n) => n[0])
@@ -2493,7 +2493,7 @@ export default function App() {
               </div>
               <div>
                 <h2 className="text-base font-extrabold text-white">{user.name}</h2>
-                <p className="text-xs text-[#FF7900] font-medium">{user.university}</p>
+                <p className="text-xs text-[#C2410C] font-medium">{user.university}</p>
                 <p className="text-[11px] text-white/60 mt-0.5">{user.email}</p>
               </div>
             </div>
@@ -2504,7 +2504,7 @@ export default function App() {
                 <p className="text-[10px] text-white/60">Safe Journeys</p>
               </div>
               <div>
-                <p className="text-base font-extrabold text-[#FF7900]">{contacts.length}</p>
+                <p className="text-base font-extrabold text-[#C2410C]">{contacts.length}</p>
                 <p className="text-[10px] text-white/60">Trusted Circle</p>
               </div>
               <div>
@@ -2517,14 +2517,14 @@ export default function App() {
           <Card pink className="space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Heart className="w-4 h-4 text-[#111111]" fill={COLORS.primaryPink} />
-                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#111111]">
+                <Heart className="w-4 h-4 text-[#1E293B]" fill={COLORS.primaryPink} />
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#1E293B]">
                   Emergency Medical ID
                 </h3>
               </div>
               <button
                 onClick={() => (editingMed ? saveMedical() : setEditingMed(true))}
-                className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#FF7900] text-white cursor-pointer"
+                className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#1E293B] text-white cursor-pointer"
               >
                 {editingMed ? 'Save' : 'Edit'}
               </button>
@@ -2533,16 +2533,16 @@ export default function App() {
             {!editingMed ? (
               <div className="space-y-1.5 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-[#4A4A52]">Blood Type:</span>
-                  <span className="font-bold text-[#111111]">{user.bloodType}</span>
+                  <span className="text-[#475569]">Blood Type:</span>
+                  <span className="font-bold text-[#1E293B]">{user.bloodType}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#4A4A52]">Allergies:</span>
-                  <span className="font-bold text-[#111111]">{user.allergies}</span>
+                  <span className="text-[#475569]">Allergies:</span>
+                  <span className="font-bold text-[#1E293B]">{user.allergies}</span>
                 </div>
                 <div className="pt-1">
-                  <span className="text-[#4A4A52] block">Responder Note:</span>
-                  <span className="font-semibold text-[#111111]">{user.emergencyNote}</span>
+                  <span className="text-[#475569] block">Responder Note:</span>
+                  <span className="font-semibold text-[#1E293B]">{user.emergencyNote}</span>
                 </div>
               </div>
             ) : (
@@ -2554,7 +2554,7 @@ export default function App() {
             )}
           </Card>
 
-          <Card className="divide-y divide-[#F1E3D8] py-1">
+          <Card className="divide-y divide-[#E2E8F0] py-1">
             {[
               { label: 'Activity History', icon: Clock, target: 'activity' },
               { label: 'Notification Preferences', icon: Bell, target: 'notifications' },
@@ -2568,12 +2568,12 @@ export default function App() {
                   className="w-full py-3 flex items-center justify-between text-left cursor-pointer hover:opacity-80"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] border border-[#F1E3D8] flex items-center justify-center">
-                      <RIcon className="w-4 h-4 text-[#111111]" />
+                    <div className="w-8 h-8 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center">
+                      <RIcon className="w-4 h-4 text-[#1E293B]" />
                     </div>
-                    <span className="text-xs font-bold text-[#111111]">{row.label}</span>
+                    <span className="text-xs font-bold text-[#1E293B]">{row.label}</span>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#8E8E98]" />
+                  <ChevronRight className="w-4 h-4 text-[#64748B]" />
                 </button>
               );
             })}
@@ -2604,7 +2604,7 @@ export default function App() {
         onBack={goBack}
       />
       <div className="flex-1 overflow-y-auto px-5 pb-6 space-y-4">
-        <Card className="divide-y divide-[#F1E3D8] py-1">
+        <Card className="divide-y divide-[#E2E8F0] py-1">
           <ToggleSwitch
             checked={settingsState.shakeToSOS}
             onChange={(v) => setSettingsState((s) => ({ ...s, shakeToSOS: v }))}
@@ -2639,8 +2639,8 @@ export default function App() {
 
         <Card className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <Globe className="w-4 h-4 text-[#111111]" />
-            <span className="text-xs font-bold text-[#111111]">App Language</span>
+            <Globe className="w-4 h-4 text-[#1E293B]" />
+            <span className="text-xs font-bold text-[#1E293B]">App Language</span>
           </div>
           <select
             value={settingsState.language}
@@ -2648,7 +2648,7 @@ export default function App() {
               setSettingsState((s) => ({ ...s, language: e.target.value }));
               showToast(`Language set to ${e.target.value}`);
             }}
-            className="text-xs font-bold bg-[#FFF0E2] text-[#111111] px-3 py-1.5 rounded-xl outline-none cursor-pointer"
+            className="text-xs font-bold bg-[#FFF3ED] text-[#1E293B] px-3 py-1.5 rounded-xl outline-none cursor-pointer"
           >
             <option>English (US)</option>
             <option>Español</option>
@@ -2678,7 +2678,7 @@ export default function App() {
         onBack={goBack}
       />
       <div className="flex-1 overflow-y-auto px-5 pb-6 space-y-4">
-        <Card className="divide-y divide-[#F1E3D8] py-1">
+        <Card className="divide-y divide-[#E2E8F0] py-1">
           <ToggleSwitch
             checked={notifState.pushAlerts}
             onChange={(v) => setNotifState((n) => ({ ...n, pushAlerts: v }))}
@@ -2713,10 +2713,10 @@ export default function App() {
 
         <Card pink className="flex items-center justify-between">
           <div>
-            <p className="text-xs font-bold text-[#111111]">Quiet Hours (Non-Urgent)</p>
-            <p className="text-[11px] text-[#4A4A52]">{notifState.quietHours}</p>
+            <p className="text-xs font-bold text-[#1E293B]">Quiet Hours (Non-Urgent)</p>
+            <p className="text-[11px] text-[#475569]">{notifState.quietHours}</p>
           </div>
-          <span className="px-2.5 py-1 rounded-full bg-[#FF7900] text-white text-[10px] font-bold">
+          <span className="px-2.5 py-1 rounded-full bg-[#1E293B] text-[#C2410C] text-[10px] font-bold">
             SOS Always Active
           </span>
         </Card>
@@ -2783,10 +2783,10 @@ export default function App() {
   const isDarkStatusBar = ['splash', 'sos', 'sos_confirm'].includes(screen);
 
   return (
-    <div className="min-h-screen w-full bg-[#F1F0F4] text-[#111111] flex flex-col lg:flex-row items-center justify-center p-4 lg:p-8 gap-8 font-sans">
+    <div className="min-h-screen w-full bg-[#F8FAFC] text-[#1E293B] flex flex-col lg:flex-row items-center justify-center p-4 lg:p-8 gap-8 font-sans">
       {/* iPHONE 14/15 PRO VIEWPORT (390 x 844) */}
       <div className="relative shrink-0">
-        <div className="w-[390px] h-[844px] rounded-[54px] bg-[#111111] p-[11px] shadow-[0_30px_80px_-15px_rgba(17,17,17,0.35)] border-[3px] border-[#2C2C32] relative">
+        <div className="w-[390px] h-[844px] rounded-[54px] bg-[#1E293B] p-[11px] shadow-[0_30px_80px_-15px_rgba(17,17,17,0.35)] border-[3px] border-[#2C2C32] relative">
           <div className="w-[3px] h-10 bg-[#2C2C32] rounded-l absolute -left-[6px] top-32" />
           <div className="w-[3px] h-14 bg-[#2C2C32] rounded-l absolute -left-[6px] top-48" />
           <div className="w-[3px] h-14 bg-[#2C2C32] rounded-l absolute -left-[6px] top-64" />
@@ -2794,18 +2794,18 @@ export default function App() {
 
           <div
             className={`w-full h-full rounded-[43px] overflow-hidden flex flex-col relative ${
-              isDarkStatusBar ? 'bg-[#FF7900]' : 'bg-[#FFFFFF]'
+              isDarkStatusBar ? 'bg-[#1E293B]' : 'bg-[#F8FAFC]'
             }`}
           >
             {/* Status Bar + Dynamic Island */}
             <div
               className={`px-6 pt-3 pb-2 flex items-center justify-between text-xs font-bold shrink-0 z-30 select-none ${
-                isDarkStatusBar ? 'text-white' : 'text-[#111111]'
+                isDarkStatusBar ? 'text-white' : 'text-[#1E293B]'
               }`}
             >
               <span>9:41</span>
               <div className="w-[126px] h-[30px] bg-black rounded-full flex items-center justify-center gap-1.5 px-2.5 shadow-inner border border-white/10">
-                <span className="w-2 h-2 rounded-full bg-[#FF7900] animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#FF6B2B] animate-pulse" />
                 <span className="text-[9px] font-bold tracking-wider text-white/90 uppercase">
                   SIMULATED
                 </span>
@@ -2830,21 +2830,21 @@ export default function App() {
 
             <div
               className={`pb-2 pt-0.5 flex justify-center shrink-0 ${
-                isDarkStatusBar ? 'bg-[#FF7900]' : showBottomNav ? 'bg-white' : 'bg-[#FFFFFF]'
+                isDarkStatusBar ? 'bg-[#1E293B]' : showBottomNav ? 'bg-white' : 'bg-[#F8FAFC]'
               }`}
             >
               <div
                 className={`w-32 h-1 rounded-full ${
-                  isDarkStatusBar ? 'bg-white/30' : 'bg-[#111111]/20'
+                  isDarkStatusBar ? 'bg-white/30' : 'bg-[#1E293B]/20'
                 }`}
               />
             </div>
 
             {toast && (
               <div className="absolute top-14 left-4 right-4 z-40">
-                <div className="px-4 py-3 rounded-2xl bg-[#FF7900] text-white text-xs font-semibold shadow-xl border border-[#FF7900]/40 flex items-center justify-between gap-2">
+                <div className="px-4 py-3 rounded-2xl bg-[#1E293B] text-white text-xs font-semibold shadow-xl border border-[#FF6B2B]/40 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#FF7900] shrink-0" />
+                    <span className="w-2 h-2 rounded-full bg-[#FF6B2B] shrink-0" />
                     <span>{toast.message}</span>
                   </div>
                   <button
@@ -2861,25 +2861,25 @@ export default function App() {
               <div className="absolute inset-0 bg-black/60 backdrop-blur-xs flex items-end p-4 z-40">
                 <div className="bg-white rounded-3xl p-5 w-full space-y-3 shadow-2xl">
                   <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF0E2] text-[#111111] text-[10px] font-bold uppercase">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3ED] text-[#1E293B] text-[10px] font-bold uppercase">
                       {selectedActivityModal.status}
                     </span>
                     <button
                       onClick={() => setSelectedActivityModal(null)}
-                      className="p-1.5 rounded-full bg-[#FFFFFF] cursor-pointer"
+                      className="p-1.5 rounded-full bg-[#F8FAFC] cursor-pointer"
                     >
                       <X className="w-4 h-4" />
                     </button>
                   </div>
                   <div>
-                    <h3 className="text-base font-extrabold text-[#111111]">
+                    <h3 className="text-base font-extrabold text-[#1E293B]">
                       {selectedActivityModal.title}
                     </h3>
-                    <p className="text-xs text-[#6B6B76] mt-0.5">
+                    <p className="text-xs text-[#64748B] mt-0.5">
                       {selectedActivityModal.timestamp}
                     </p>
                   </div>
-                  <p className="text-xs text-[#4A4A52] leading-relaxed bg-[#FFFFFF] p-3 rounded-2xl border border-[#F1E3D8]">
+                  <p className="text-xs text-[#475569] leading-relaxed bg-[#F8FAFC] p-3 rounded-2xl border border-[#E2E8F0]">
                     {selectedActivityModal.details}
                   </p>
                   <Button
@@ -2894,12 +2894,12 @@ export default function App() {
             )}
 
             {simulatedCallModal && (
-              <div className="absolute inset-0 bg-[#111111]/95 backdrop-blur-md text-white flex flex-col items-center justify-between p-8 z-50">
+              <div className="absolute inset-0 bg-[#1E293B]/95 backdrop-blur-md text-white flex flex-col items-center justify-between p-8 z-50">
                 <div className="text-center pt-8">
-                  <span className="px-3 py-1 rounded-full bg-white/10 text-[#FF7900] text-[10px] font-bold uppercase tracking-widest">
+                  <span className="px-3 py-1 rounded-full bg-white/10 text-[#C2410C] text-[10px] font-bold uppercase tracking-widest">
                     Simulated Voice Call
                   </span>
-                  <div className="w-20 h-20 rounded-full bg-[#FF7900] text-[#111111] flex items-center justify-center mx-auto mt-6 shadow-lg">
+                  <div className="w-20 h-20 rounded-full bg-[#FF6B2B] text-[#1E293B] flex items-center justify-center mx-auto mt-6 shadow-lg">
                     <Phone className="w-9 h-9" />
                   </div>
                   <h3 className="text-xl font-extrabold mt-4">{simulatedCallModal.name}</h3>
@@ -2922,49 +2922,49 @@ export default function App() {
       </div>
 
       {/* FIGMA-STYLE PROTOTYPE INSPECTOR & 18-SCREEN FLOW MAP SIDEBAR */}
-      <div className="w-full max-w-[440px] bg-white rounded-[28px] border border-[#E4E4E8] shadow-sm p-6 space-y-5">
+      <div className="w-full max-w-[440px] bg-white rounded-[28px] border border-[#CBD5E1] shadow-sm p-6 space-y-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <VeraLogo size="sm" />
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B6B76] block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748B] block">
                 Interactive Prototype Inspector
               </span>
             </div>
           </div>
           <button
             onClick={() => setShowFlowDrawer(!showFlowDrawer)}
-            className="px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#F1E3D8] text-xs font-bold text-[#111111] flex items-center gap-1.5 cursor-pointer hover:bg-[#FFF0E2]/60"
+            className="px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold text-[#1E293B] flex items-center gap-1.5 cursor-pointer hover:bg-[#FFF3ED]/60"
           >
             <Layers className="w-3.5 h-3.5" />
             {showFlowDrawer ? 'Collapse' : 'Expand'}
           </button>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#F1E3D8] space-y-2.5">
+        <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#6B6B76]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
               Design System Tokens
             </span>
-            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FFF0E2] text-[#111111]">
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FFF3ED] text-[#1E293B]">
               390 × 844 iOS
             </span>
           </div>
           <div className="grid grid-cols-4 gap-2">
             {[
-              { name: 'Bright Orange', hex: '#FF7900', darkText: false },
-              { name: 'Deep Orange', hex: '#E86C00', darkText: false },
-              { name: 'Soft Orange', hex: '#FFF0E2', darkText: true },
+              { name: 'Primary Pink', hex: '#FF6B2B', darkText: true },
+              { name: 'Primary Black', hex: '#1E293B', darkText: false },
+              { name: 'Light Pink', hex: '#FFF3ED', darkText: true },
               { name: 'Pure White', hex: '#FFFFFF', darkText: true, border: true },
             ].map((token) => (
               <div
                 key={token.hex}
                 className={`p-2 rounded-xl text-center ${
-                  token.border ? 'border border-[#E4E4E8]' : ''
+                  token.border ? 'border border-[#CBD5E1]' : ''
                 }`}
                 style={{
                   backgroundColor: token.hex,
-                  color: token.darkText ? '#111111' : '#FFFFFF',
+                  color: token.darkText ? '#1E293B' : '#FFFFFF',
                 }}
               >
                 <p className="text-[10px] font-extrabold">{token.hex}</p>
@@ -2977,17 +2977,17 @@ export default function App() {
         {showFlowDrawer && (
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#111111]">
+              <span className="text-xs font-bold text-[#1E293B]">
                 18-Screen Prototype Flow Map
               </span>
-              <span className="text-[11px] text-[#6B6B76]">Click any screen to jump</span>
+              <span className="text-[11px] text-[#64748B]">Click any screen to jump</span>
             </div>
 
             <div className="max-h-[430px] overflow-y-auto pr-1 space-y-3">
               {['Auth & Intro', 'Core Safety', 'Network & Services', 'Account & Logs'].map(
                 (group) => (
                   <div key={group} className="space-y-1.5">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#8E8E98]">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
                       {group}
                     </p>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -3002,15 +3002,15 @@ export default function App() {
                             }}
                             className={`px-3 py-2 rounded-xl text-left text-xs transition-all flex items-center gap-2 cursor-pointer border ${
                               active
-                                ? 'bg-[#FF7900] text-white border-[#FF7900] font-bold shadow-xs'
-                                : 'bg-white text-[#111111] border-[#F1E3D8] hover:border-[#FF7900] font-medium'
+                                ? 'bg-[#1E293B] text-white border-[#1E293B] font-bold shadow-xs'
+                                : 'bg-white text-[#1E293B] border-[#E2E8F0] hover:border-[#FF6B2B] font-medium'
                             }`}
                           >
                             <span
                               className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
                                 active
-                                  ? 'bg-[#FF7900] text-[#111111] font-bold'
-                                  : 'bg-[#FFF0E2] text-[#111111]'
+                                  ? 'bg-[#FF6B2B] text-[#1E293B] font-bold'
+                                  : 'bg-[#FFF3ED] text-[#1E293B]'
                               }`}
                             >
                               {s.num}
@@ -3027,11 +3027,11 @@ export default function App() {
           </div>
         )}
 
-        <div className="pt-2 border-t border-[#F1E3D8] flex items-center justify-between text-[11px] text-[#6B6B76]">
+        <div className="pt-2 border-t border-[#E2E8F0] flex items-center justify-between text-[11px] text-[#64748B]">
           <span>All GPS, SOS & calls are simulated for demo purposes.</span>
           <button
             onClick={resetPrototype}
-            className="font-bold text-[#111111] hover:underline shrink-0 ml-2 cursor-pointer"
+            className="font-bold text-[#1E293B] hover:underline shrink-0 ml-2 cursor-pointer"
           >
             Reset Demo
           </button>
