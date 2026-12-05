@@ -42,19 +42,20 @@ import {
   Layers,
   ArrowRight,
   MessageSquare,
+  Bluetooth, Camera, CalendarDays, Activity, Siren, HeartPulse, Smartphone,
 } from 'lucide-react';
 
 // ============================================================================
 // DESIGN TOKENS & CONSTANTS
 // ============================================================================
 const COLORS = {
-  primaryPink: '#FF6B2B',
-  primaryBlack: '#1E293B',
-  lightPink: '#FFF3ED',
+  primaryPink: '#FF6B00',
+  primaryBlack: '#171717',
+  lightPink: '#FFF0E2',
   white: '#FFFFFF',
-  bgOffWhite: '#F8FAFC',
-  textMuted: '#64748B',
-  borderSubtle: '#E2E8F0',
+  bgOffWhite: '#FFF9EC',
+  textMuted: '#666666',
+  borderSubtle: '#EBDDCB',
 };
 
 const ALL_SCREENS = [
@@ -76,6 +77,8 @@ const ALL_SCREENS = [
   { id: 'profile', num: '16', name: 'User Profile', group: 'Account & Logs' },
   { id: 'settings', num: '17', name: 'Settings', group: 'Account & Logs' },
   { id: 'notifications', num: '18', name: 'Notification Preferences', group: 'Account & Logs' },
+  { id: 'device', num: '19', name: 'Device Connection', group: 'Devices & Detection' },
+  { id: 'detection', num: '20', name: 'Fall & Accident Detection', group: 'Devices & Detection' },
 ];
 
 const INITIAL_CONTACTS = [
@@ -88,7 +91,7 @@ const INITIAL_CONTACTS = [
     isPrimary: true,
     autoShareSOS: true,
     liveShared: true,
-    avatarBg: '#FFF3ED',
+    avatarBg: '#FFF0E2',
     initials: 'EL',
     status: 'Online • Notified',
   },
@@ -162,7 +165,7 @@ const INITIAL_ACTIVITIES = [
 const EMERGENCY_SERVICES = [
   {
     id: 's1',
-    name: 'NYU Campus Safety Command',
+    name: 'Taylors University Campus Safety Command',
     category: 'Campus Security',
     distance: '0.2 mi',
     eta: '3 min walk',
@@ -212,44 +215,17 @@ const EMERGENCY_SERVICES = [
 
 const VeraLogo = ({ size = 'md', light = false }) => {
   const sizes = {
-    sm: 'w-8 h-8 text-sm',
-    md: 'w-12 h-12 text-lg',
-    lg: 'w-20 h-20 text-2xl',
+    sm: 'w-28 h-auto',
+    md: 'w-36 h-auto',
+    lg: 'w-56 h-auto',
   };
+
   return (
-    <div className="inline-flex items-center gap-2.5 select-none">
-      <div
-        className={`${sizes[size]} rounded-2xl flex items-center justify-center relative shadow-sm`}
-        style={{
-          backgroundColor: light ? COLORS.white : COLORS.primaryBlack,
-          border: `1.5px solid ${COLORS.primaryPink}`,
-        }}
-      >
-        <Shield
-          className={size === 'lg' ? 'w-10 h-10' : size === 'md' ? 'w-6 h-6' : 'w-4 h-4'}
-          style={{ color: COLORS.primaryPink }}
-          strokeWidth={2.2}
-        />
-        <span
-          className="absolute font-bold"
-          style={{
-            color: light ? COLORS.primaryBlack : COLORS.white,
-            fontSize: size === 'lg' ? '15px' : size === 'md' ? '10px' : '8px',
-            marginTop: '1px',
-          }}
-        >
-          +
-        </span>
-      </div>
-      {size !== 'lg' && (
-        <span
-          className="font-extrabold tracking-tight text-xl"
-          style={{ color: light ? COLORS.white : COLORS.primaryBlack }}
-        >
-          VERA<span style={{ color: COLORS.primaryPink }}>+</span>
-        </span>
-      )}
-    </div>
+    <img
+      src="/vera-logo.png"
+      alt="VERA+ Official Logo"
+      className={`${sizes[size]} object-contain`}
+    />
   );
 };
 
@@ -271,14 +247,27 @@ const Button = ({
     md: 'min-h-[48px] px-5 py-3 text-sm gap-2',
     lg: 'min-h-[54px] px-6 py-3.5 text-base gap-2.5',
   };
-  const variants = {
-    primary: 'bg-[#1E293B] text-white hover:bg-[#334155] shadow-sm',
-    pink: 'bg-[#FF6B2B] text-[#1E293B] hover:bg-[#EA571B] shadow-sm font-bold',
-    softPink: 'bg-[#FFF3ED] text-[#1E293B] hover:bg-[#FFE6D8]',
-    outline: 'bg-white text-[#1E293B] border border-[#CBD5E1] hover:bg-[#F8FAFC]',
-    danger: 'bg-[#E11D48] text-white hover:bg-[#be123c] shadow-sm',
-    ghost: 'bg-transparent text-[#475569] hover:bg-[#F1F5F9]',
-  };
+  
+const variants = {
+  primary:
+    'bg-[#FF6B00] !text-[#171717] hover:bg-[#E85D00] shadow-sm font-bold border border-[#171717]',
+
+  pink:
+    'bg-[#FF6B00] !text-[#171717] hover:bg-[#E85D00] shadow-sm font-bold border border-[#171717]',
+
+  softPink:
+    'bg-[#FFF0E2] text-[#171717] hover:bg-[#FFE2C7]',
+
+  outline:
+    'bg-white text-[#171717] border border-[#E8DDCE] hover:bg-[#FFF9EC]',
+
+  danger:
+    'bg-[#E11D48] text-white hover:bg-[#be123c] shadow-sm',
+
+  ghost:
+    'bg-transparent text-[#171717] hover:bg-[#FFF5E9]',
+};
+
 
   return (
     <button
@@ -298,17 +287,18 @@ const Button = ({
 };
 
 const Card = ({ children, className = '', onClick, dark = false, pink = false }) => {
-  const bg = dark
-    ? 'bg-[#1E293B] text-white border-[#334155]'
-    : pink
-    ? 'bg-[#FFF3ED] text-[#1E293B] border-[#FF6B2B]/40'
-    : 'bg-white text-[#1E293B] border-[#E2E8F0]';
+  
+const bg = dark
+  ? 'bg-[#FF6B00] text-[#171717] border-[#FF6B00]'
+  : pink
+  ? 'bg-[#FFF0E2] text-[#171717] border-[#FF6B00]/40'
+  : 'bg-white text-[#171717] border-[#EBDDCB]';
 
   return (
     <div
       onClick={onClick}
       className={`rounded-[22px] border p-4 shadow-[0_4px_20px_-4px_rgba(17,17,17,0.05)] transition-all duration-200 ${bg} ${
-        onClick ? 'cursor-pointer active:scale-[0.99] hover:border-[#FF6B2B]' : ''
+        onClick ? 'cursor-pointer active:scale-[0.99] hover:border-[#FF6B00]' : ''
       } ${className}`}
     >
       {children}
@@ -323,8 +313,8 @@ const ToggleSwitch = ({ checked, onChange, label, description }) => (
   >
     {(label || description) && (
       <div className="flex-1">
-        {label && <p className="text-sm font-semibold text-[#1E293B]">{label}</p>}
-        {description && <p className="text-xs text-[#64748B] mt-0.5 leading-relaxed">{description}</p>}
+        {label && <p className="text-sm font-semibold text-[#171717]">{label}</p>}
+        {description && <p className="text-xs text-[#666666] mt-0.5 leading-relaxed">{description}</p>}
       </div>
     )}
     <button
@@ -332,12 +322,16 @@ const ToggleSwitch = ({ checked, onChange, label, description }) => (
       role="switch"
       aria-checked={checked}
       className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-200 ${
-        checked ? 'bg-[#1E293B]' : 'bg-[#CBD5E1]'
+        checked ? 'bg-[#FF6B00]' : 'bg-[#DED6CA]'
       }`}
     >
       <span
         className={`inline-block h-5 w-5 transform rounded-full transition-transform duration-200 ${
-          checked ? 'translate-x-6 bg-[#FF6B2B]' : 'translate-x-1 bg-white shadow'
+          
+checked
+  ? 'translate-x-6 bg-white shadow-md'
+  : 'translate-x-1 bg-white shadow-md'
+
         }`}
       />
     </button>
@@ -359,22 +353,22 @@ const InputField = ({
 
   return (
     <div className="space-y-1.5">
-      {label && <label className="block text-xs font-semibold text-[#1E293B] tracking-wide">{label}</label>}
+      {label && <label className="block text-xs font-semibold text-[#171717] tracking-wide">{label}</label>}
       <div className="relative flex items-center">
         {Icon && (
-          <Icon className="w-4 h-4 text-[#64748B] absolute left-3.5 pointer-events-none" />
+          <Icon className="w-4 h-4 text-[#666666] absolute left-3.5 pointer-events-none" />
         )}
         <input
           type={inputType}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className={`w-full min-h-[48px] rounded-2xl bg-white border text-sm text-[#1E293B] placeholder-[#64748B] transition-all outline-none ${
+          className={`w-full min-h-[48px] rounded-2xl bg-white border text-sm text-[#171717] placeholder-[#999999] transition-all outline-none ${
             Icon ? 'pl-10' : 'pl-4'
           } ${showPasswordToggle ? 'pr-11' : 'pr-4'} ${
             error
               ? 'border-[#E11D48] focus:ring-2 focus:ring-[#E11D48]/20'
-              : 'border-[#CBD5E1] focus:border-[#1E293B] focus:ring-2 focus:ring-[#FF6B2B]/40'
+              : 'border-[#E8DDCE] focus:border-[#171717] focus:ring-2 focus:ring-[#FF6B00]/40'
           }`}
         />
         {showPasswordToggle && (
@@ -382,7 +376,7 @@ const InputField = ({
             type="button"
             onClick={() => setVisible(!visible)}
             aria-label={visible ? 'Hide password' : 'Show password'}
-            className="absolute right-2 p-2 text-[#64748B] hover:text-[#1E293B] rounded-xl cursor-pointer"
+            className="absolute right-2 p-2 text-[#666666] hover:text-[#171717] rounded-xl cursor-pointer"
           >
             {visible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
@@ -401,7 +395,7 @@ const InputField = ({
 const TopHeader = ({ title, subtitle, onBack, rightAction, dark = false }) => (
   <div
     className={`px-5 pt-2 pb-3 flex items-center justify-between gap-2 shrink-0 ${
-      dark ? 'text-white' : 'text-[#1E293B]'
+      dark ? 'text-white' : 'text-[#171717]'
     }`}
   >
     <div className="flex items-center gap-2.5 min-w-0">
@@ -412,7 +406,7 @@ const TopHeader = ({ title, subtitle, onBack, rightAction, dark = false }) => (
           className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors shrink-0 cursor-pointer ${
             dark
               ? 'bg-white/10 hover:bg-white/20 text-white'
-              : 'bg-white border border-[#E2E8F0] hover:bg-[#FFF3ED]/60 text-[#1E293B]'
+              : 'bg-white border border-[#EBDDCB] hover:bg-[#FFF0E2]/60 text-[#171717]'
           }`}
         >
           <ChevronLeft className="w-5 h-5" />
@@ -421,7 +415,7 @@ const TopHeader = ({ title, subtitle, onBack, rightAction, dark = false }) => (
       <div className="min-w-0">
         <h1 className="text-lg font-bold tracking-tight truncate">{title}</h1>
         {subtitle && (
-          <p className={`text-xs truncate ${dark ? 'text-white/65' : 'text-[#64748B]'}`}>
+          <p className={`text-xs truncate ${dark ? 'text-white/65' : 'text-[#666666]'}`}>
             {subtitle}
           </p>
         )}
@@ -436,18 +430,18 @@ const BottomNav = ({ activeScreen, onNavigate, sosActive }) => {
     { id: 'home', label: 'Home', icon: Home },
     { id: 'journey', label: 'Journey', icon: Navigation },
     { id: 'sos', label: 'SOS', icon: ShieldAlert, isCenter: true },
-    { id: 'contacts', label: 'Circle', icon: Users },
+    { id: 'nearby', label: 'Nearby', icon: MapPin },
     { id: 'profile', label: 'Profile', icon: User },
   ];
 
   return (
-    <div className="bg-white/95 backdrop-blur-md border-t border-[#E2E8F0] px-3 pt-2 pb-5 shrink-0 z-20">
+    <div className="bg-white/95 backdrop-blur-md border-t border-[#EBDDCB] px-3 pt-2 pb-5 shrink-0 z-20">
       <div className="flex items-center justify-around">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive =
             activeScreen === item.id ||
-            (item.id === 'contacts' && activeScreen === 'add_contact') ||
+            (item.id === 'nearby' && activeScreen === 'nearby') ||
             (item.id === 'profile' &&
               ['settings', 'notifications', 'activity'].includes(activeScreen));
 
@@ -461,15 +455,15 @@ const BottomNav = ({ activeScreen, onNavigate, sosActive }) => {
               >
                 <div
                   className={`w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 group-active:scale-95 border-4 border-white ${
-                    sosActive ? 'bg-[#E11D48] animate-pulse' : 'bg-[#1E293B]'
+                    sosActive ? 'bg-[#E11D48] animate-[pulse_4s_ease-in-out_infinite]' : 'bg-[#FF6B00]'
                   }`}
                 >
                   <Icon
                     className="w-6 h-6"
-                    style={{ color: sosActive ? '#FFFFFF' : COLORS.primaryPink }}
+                    style={{ color: '#FFFFFF' }}
                   />
                 </div>
-                <span className="text-[10px] font-bold mt-1 text-[#1E293B]">
+                <span className="text-[10px] font-bold mt-1 text-[#171717]">
                   {sosActive ? 'ACTIVE' : 'SOS'}
                 </span>
               </button>
@@ -481,18 +475,18 @@ const BottomNav = ({ activeScreen, onNavigate, sosActive }) => {
               key={item.id}
               onClick={() => onNavigate(item.id)}
               className={`min-w-[54px] min-h-[44px] flex flex-col items-center justify-center rounded-xl transition-colors cursor-pointer ${
-                isActive ? 'text-[#1E293B]' : 'text-[#64748B] hover:text-[#1E293B]'
+                isActive ? 'text-[#171717]' : 'text-[#777777] hover:text-[#171717]'
               }`}
             >
               <div
                 className={`px-3 py-1 rounded-full transition-colors ${
-                  isActive ? 'bg-[#FFF3ED]' : 'bg-transparent'
+                  isActive ? 'bg-[#FFF0E2]' : 'bg-transparent'
                 }`}
               >
                 <Icon
                   className="w-5 h-5"
                   strokeWidth={isActive ? 2.4 : 1.9}
-                  style={{ color: isActive ? '#1E293B' : undefined }}
+                  style={{ color: isActive ? '#171717' : undefined }}
                 />
               </div>
               <span className={`text-[10px] mt-0.5 ${isActive ? 'font-bold' : 'font-medium'}`}>
@@ -515,11 +509,12 @@ const SimulatedMap = ({
   activePinId = null,
   onSelectPin = null,
   heightClass = 'h-48',
+  incidents = [],
 }) => {
   return (
     <div
       className={`relative w-full ${heightClass} rounded-[20px] overflow-hidden border select-none ${
-        dark ? 'bg-[#172233] border-[#334155]' : 'bg-[#F1F5F9] border-[#CBD5E1]'
+        dark ? 'bg-[#181818] border-[#303030]' : 'bg-[#F7F1E8] border-[#E8DDCE]'
       }`}
     >
       {/* Vector Street & Campus Grid */}
@@ -544,7 +539,7 @@ const SimulatedMap = ({
           CAMPUS SAFE ZONE
         </text>
 
-        <g stroke={dark ? '#2A2A34' : '#FFFFFF'} strokeWidth="7" fill="none">
+        <g stroke={dark ? '#292929' : '#FFFFFF'} strokeWidth="7" fill="none">
           <path d="M 0 50 L 360 50" />
           <path d="M 0 160 L 360 160" />
           <path d="M 95 0 L 95 220" />
@@ -564,8 +559,8 @@ const SimulatedMap = ({
 
         {showRoute && (
           <>
-            <circle cx="95" cy="160" r="6" fill="#1E293B" stroke="#FFFFFF" strokeWidth="2" />
-            <circle cx="265" cy="50" r="7" fill="#FF6B2B" stroke="#1E293B" strokeWidth="2" />
+            <circle cx="95" cy="160" r="6" fill="#171717" stroke="#FFFFFF" strokeWidth="2" />
+            <circle cx="265" cy="50" r="7" fill="#FF6B00" stroke="#171717" strokeWidth="2" />
           </>
         )}
       </svg>
@@ -580,10 +575,10 @@ const SimulatedMap = ({
 
       {/* User Live Position Marker */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-        <div className="px-2 py-0.5 rounded-full bg-[#1E293B] text-white text-[9px] font-bold mb-1 shadow">
+        <div className="px-2 py-0.5 rounded-full bg-[#FF6B00] text-white text-[9px] font-bold mb-1 shadow">
           Maya (You)
         </div>
-        <div className="w-5 h-5 rounded-full bg-[#FF6B2B] border-[3px] border-[#1E293B] shadow-md" />
+        <div className="w-5 h-5 rounded-full bg-[#FF6B00] border-[3px] border-[#171717] shadow-md" />
       </div>
 
       {/* Nearby Service Pins */}
@@ -597,8 +592,8 @@ const SimulatedMap = ({
             style={{ left: `${pin.coords.x}%`, top: `${pin.coords.y}%` }}
             className={`absolute -translate-x-1/2 -translate-y-1/2 px-2 py-1 rounded-full text-[9px] font-bold shadow-md transition-transform cursor-pointer flex items-center gap-1 ${
               isSelected
-                ? 'bg-[#1E293B] text-[#C2410C] scale-110 ring-2 ring-[#FF6B2B]'
-                : 'bg-white text-[#1E293B] border border-[#CBD5E1]'
+                ? 'bg-[#FF6B00] text-white scale-110 ring-2 ring-[#FF6B00]'
+                : 'bg-white text-[#171717] border border-[#E8DDCE]'
             }`}
           >
             <MapPin className="w-2.5 h-2.5 shrink-0" />
@@ -607,16 +602,23 @@ const SimulatedMap = ({
         );
       })}
 
+      {incidents.map((incident, index) => (
+        <button key={incident.id} type="button" title={`${incident.category}: ${incident.description}`} onClick={() => onSelectPin && onSelectPin(incident)}
+          className="absolute z-10 w-7 h-7 bg-[#E11D48] text-white rounded-full flex items-center justify-center border-2 border-white shadow-lg"
+          style={{ left: `${incident.x}%`, top: `${incident.y}%` }} aria-label={`Reported incident: ${incident.category}`}>
+          <AlertTriangle className="w-4 h-4" />
+        </button>
+      ))}
       {/* Simulated GPS Telemetry Pill */}
       <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
         <span
           className={`px-2.5 py-1 rounded-full text-[10px] font-semibold backdrop-blur-md ${
-            dark ? 'bg-black/70 text-white' : 'bg-white/90 text-[#1E293B]'
+            dark ? 'bg-black/70 text-white' : 'bg-white/90 text-[#171717]'
           } shadow-sm`}
         >
           40.7295° N, 73.9965° W • Simulated GPS
         </span>
-        <span className="px-2 py-1 rounded-full text-[10px] font-bold bg-[#1E293B] text-[#C2410C]">
+        <span className="px-2 py-1 rounded-full text-[10px] font-bold bg-[#FF6B00] text-white">
           {mode === 'journey' ? 'Route Locked' : 'Safe Zone'}
         </span>
       </div>
@@ -638,10 +640,47 @@ export default function App() {
     city: 'New York, NY',
     email: 'maya.lin@nyu.edu',
     bloodType: 'O+',
+    dob: '2002-05-16',
+    photo: '',
+    medicalConditions: 'Not provided',
+    currentMedication: 'Not provided',
+    surgeries: 'Not provided',
+    disabilities: 'Not provided',
     allergies: 'Penicillin',
     emergencyNote: 'International student • Dormitory: Oakwood Hall Rm 4B',
   });
 
+  const [deviceConnected, setDeviceConnected] = useState(false);
+  const [lastDeviceLinked, setLastDeviceLinked] = useState('Never linked');
+  const [fallDetectionOn, setFallDetectionOn] = useState(false);
+  const [accidentDetectionOn, setAccidentDetectionOn] = useState(false);
+  const [detectionAlert, setDetectionAlert] = useState(null);
+  const [detectionSeconds, setDetectionSeconds] = useState(15);
+  // Prototype-only detection countdown; no calls or messages are sent.
+  useEffect(() => {
+    if (!detectionAlert) return;
+    if (detectionSeconds <= 0) {
+      setDetectionAlert(null);
+      setSosActive(true);
+      logActivity('sos', 'Detection Escalation (Demo)',
+        `${detectionAlert} detected • No response`, 'Active Alert (Simulated)',
+        'Simulated escalation after the detection countdown. No emergency services or contacts were notified.');
+      navigate('sos_confirm');
+      return;
+    }
+    const timer = setTimeout(() => setDetectionSeconds((n) => n - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [detectionAlert, detectionSeconds]);
+
+  const startDetectionDemo = (kind) => {
+    setDetectionSeconds(15);
+    setDetectionAlert(kind);
+  };
+
+  const [incidentCategory, setIncidentCategory] = useState('Unsafe Area');
+  const [incidentDescription, setIncidentDescription] = useState('');
+  const [incidentReports, setIncidentReports] = useState([]);
+  const [showIncidentForm, setShowIncidentForm] = useState(false);
   const [contacts, setContacts] = useState(INITIAL_CONTACTS);
   const [activities, setActivities] = useState(INITIAL_ACTIVITIES);
 
@@ -750,13 +789,20 @@ export default function App() {
     setActivities(INITIAL_ACTIVITIES);
     setActiveJourney(null);
     setSosActive(false);
+    setDeviceConnected(false);
+    setLastDeviceLinked('Never linked');
+    setFallDetectionOn(false);
+    setAccidentDetectionOn(false);
+    setDetectionAlert(null);
+    setIncidentReports([]);
+    setShowIncidentForm(false);
     setIsLiveSharing(true);
     showToast('Prototype demo data reset to defaults');
   };
 
   // 1. SPLASH SCREEN
   const renderSplash = () => (
-    <div className="h-full flex flex-col justify-between bg-[#1E293B] text-white p-8 relative overflow-hidden">
+    <div className="h-full flex flex-col justify-between bg-[#FFF9EC] text-[#171717] p-8 relative overflow-hidden">
       <div
         className="absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-20 blur-3xl pointer-events-none"
         style={{ backgroundColor: COLORS.primaryPink }}
@@ -770,7 +816,7 @@ export default function App() {
         <span className="text-[10px] uppercase tracking-[0.2em] text-white/50 font-semibold">
           Personal Safety OS
         </span>
-        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/10 text-[#C2410C]">
+        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/20 text-white">
           v2.4 Prototype
         </span>
       </div>
@@ -783,9 +829,7 @@ export default function App() {
           />
           <VeraLogo size="lg" />
         </div>
-        <h1 className="text-4xl font-extrabold tracking-tight">
-          VERA<span style={{ color: COLORS.primaryPink }}>+</span>
-        </h1>
+        
         <p className="text-sm text-white/70 mt-2 max-w-[230px] leading-relaxed">
           Intelligent protection for students & independent lives.
         </p>
@@ -810,24 +854,24 @@ export default function App() {
 
   // 2. WELCOME SCREEN
   const renderWelcome = () => (
-    <div className="h-full flex flex-col justify-between bg-[#F8FAFC] p-6 overflow-y-auto">
+    <div className="h-full flex flex-col justify-between bg-gradient-to-b from-[#FFF0E2] via-[#FFF9EC] to-white p-6 overflow-y-auto">
       <div className="pt-2 flex items-center justify-between">
         <VeraLogo size="sm" />
         <button
           onClick={() => navigate('home', true)}
-          className="text-xs font-semibold text-[#64748B] hover:text-[#1E293B] px-3 py-1.5 rounded-full bg-white border border-[#E2E8F0] cursor-pointer"
+          className="text-xs font-semibold text-[#666666] hover:text-[#171717] px-3 py-1.5 rounded-full bg-white border border-[#EBDDCB] cursor-pointer"
         >
           Skip to Demo →
         </button>
       </div>
 
       <div className="my-4">
-        <div className="rounded-[28px] bg-[#1E293B] p-6 text-white relative overflow-hidden shadow-lg">
+        <div className="rounded-[28px] bg-[#FF6B00] p-6 text-white relative overflow-hidden shadow-lg">
           <div
             className="absolute -right-8 -top-8 w-36 h-36 rounded-full opacity-30"
             style={{ backgroundColor: COLORS.primaryPink }}
           />
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#C2410C] text-xs font-semibold mb-4">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-semibold mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             <span>24/7 Campus & City Companion</span>
           </div>
@@ -840,7 +884,7 @@ export default function App() {
 
           <div className="mt-5 p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#FF6B2B] text-[#1E293B] flex items-center justify-center font-bold">
+              <div className="w-9 h-9 rounded-xl bg-[#FF6B00] text-white flex items-center justify-center font-bold">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
@@ -886,22 +930,22 @@ export default function App() {
         title: 'One-Tap Emergency SOS & Live Telemetry',
         desc: 'Trigger a discreet or audible SOS alert in seconds. VERA+ packages your simulated GPS coordinates, battery level, and audio snapshot for your trusted circle.',
         icon: ShieldAlert,
-        cardBg: '#FFF3ED',
+        cardBg: '#FFF0E2',
       },
       {
         badge: '02 • Smart Commutes',
         title: 'Journey Safety & Arrival Timers',
         desc: 'Walking back from the library late? Set your destination and ETA. Your trusted contacts get notified the moment you arrive safely.',
         icon: Navigation,
-        cardBg: '#1E293B',
-        darkCard: true,
+        cardBg: '#FFE2C7',
+        darkCard: false,
       },
       {
         badge: '03 • Peace of Mind Abroad',
         title: 'Trusted Circle & Safe Havens',
         desc: 'Keep family back home connected without constant texting, and locate 24/7 campus security, hospitals, and verified Safe Havens nearby.',
         icon: Users,
-        cardBg: '#FFF3ED',
+        cardBg: '#FFF0E2',
       },
     ];
 
@@ -909,11 +953,11 @@ export default function App() {
     const SlideIcon = current.icon;
 
     return (
-      <div className="h-full flex flex-col justify-between bg-[#F8FAFC] p-6">
+      <div className="h-full flex flex-col justify-between bg-[#FFF9EC] p-6">
         <div className="flex items-center justify-between pt-1">
           <button
             onClick={goBack}
-            className="w-10 h-10 rounded-full bg-white border border-[#E2E8F0] flex items-center justify-center cursor-pointer"
+            className="w-10 h-10 rounded-full bg-white border border-[#EBDDCB] flex items-center justify-center cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -923,14 +967,14 @@ export default function App() {
                 key={idx}
                 onClick={() => setOnboardingStep(idx)}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
-                  idx === onboardingStep ? 'w-7 bg-[#1E293B]' : 'w-2 bg-[#CBD5E1]'
+                  idx === onboardingStep ? 'w-7 bg-[#FF6B00]' : 'w-2 bg-[#D9CFC1]'
                 }`}
               />
             ))}
           </div>
           <button
             onClick={() => navigate('signup')}
-            className="text-xs font-semibold text-[#64748B] hover:text-[#1E293B] px-2 py-1 cursor-pointer"
+            className="text-xs font-semibold text-[#666666] hover:text-[#171717] px-2 py-1 cursor-pointer"
           >
             Skip
           </button>
@@ -938,26 +982,26 @@ export default function App() {
 
         <div className="my-auto py-4">
           <div
-            className="rounded-[28px] p-7 transition-all duration-300 shadow-sm border border-[#E2E8F0]"
+            className="rounded-[28px] p-7 transition-all duration-300 shadow-sm border border-[#EBDDCB]"
             style={{
               backgroundColor: current.cardBg,
-              color: current.darkCard ? '#FFFFFF' : '#1E293B',
+              color: current.darkCard ? '#FFFFFF' : '#171717',
             }}
           >
             <div
               className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-sm"
               style={{
-                backgroundColor: current.darkCard ? COLORS.primaryPink : COLORS.primaryBlack,
+                backgroundColor: current.darkCard ? COLORS.white : COLORS.primaryPink,
               }}
             >
               <SlideIcon
                 className="w-8 h-8"
-                style={{ color: current.darkCard ? COLORS.primaryBlack : COLORS.primaryPink }}
+                style={{ color: current.darkCard ? COLORS.primaryPink : COLORS.white }}
               />
             </div>
             <span
               className={`inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 ${
-                current.darkCard ? 'bg-white/10 text-[#C2410C]' : 'bg-white text-[#1E293B]'
+                current.darkCard ? 'bg-white/20 text-white' : 'bg-white text-[#171717]'
               }`}
             >
               {current.badge}
@@ -965,7 +1009,7 @@ export default function App() {
             <h2 className="text-2xl font-extrabold leading-snug">{current.title}</h2>
             <p
               className={`text-sm mt-3 leading-relaxed ${
-                current.darkCard ? 'text-white/75' : 'text-[#475569]'
+                current.darkCard ? 'text-white/75' : 'text-[#494949]'
               }`}
             >
               {current.desc}
@@ -1035,7 +1079,7 @@ export default function App() {
     };
 
     return (
-      <div className="h-full flex flex-col bg-[#F8FAFC]">
+      <div className="h-full flex flex-col bg-[#FFFFFF]">
         <TopHeader title="Create Account" subtitle="Join the VERA+ safety network" onBack={goBack} />
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-5 pb-6 space-y-3.5">
           <InputField
@@ -1080,12 +1124,12 @@ export default function App() {
             >
               <div
                 className={`w-5 h-5 rounded-md border flex items-center justify-center mt-0.5 shrink-0 transition-colors ${
-                  agreed ? 'bg-[#1E293B] border-[#1E293B]' : 'bg-white border-[#CBD5E1]'
+                  agreed ? 'bg-[#FF6B00] border-[#FF6B00]' : 'bg-white border-[#CFC3B3]'
                 }`}
               >
-                {agreed && <Check className="w-3.5 h-3.5 text-[#C2410C]" strokeWidth={3} />}
+                {agreed && <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />}
               </div>
-              <span className="text-xs text-[#475569] leading-relaxed">
+              <span className="text-xs text-[#494949] leading-relaxed">
                 I agree to VERA+ Terms of Service & understand this prototype simulates emergency alerts.
               </span>
             </label>
@@ -1098,12 +1142,12 @@ export default function App() {
             <Button type="submit" variant="primary" size="lg" className="w-full" loading={loading}>
               Create VERA+ Account
             </Button>
-            <p className="text-center text-xs text-[#64748B]">
+            <p className="text-center text-xs text-[#666666]">
               Already have an account?{' '}
               <button
                 type="button"
                 onClick={() => navigate('login')}
-                className="font-bold text-[#1E293B] underline cursor-pointer"
+                className="font-bold text-[#171717] underline cursor-pointer"
               >
                 Log In
               </button>
@@ -1138,13 +1182,13 @@ export default function App() {
     };
 
     return (
-      <div className="h-full flex flex-col bg-[#F8FAFC]">
+      <div className="h-full flex flex-col bg-[#FFFFFF]">
         <TopHeader title="Welcome Back" subtitle="Sign in to access your safety hub" onBack={goBack} />
         <form onSubmit={handleLogin} className="flex-1 overflow-y-auto px-5 pb-6 space-y-4">
-          <div className="p-4 rounded-2xl bg-[#FFF3ED] border border-[#FF6B2B]/40 flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-[#FFF0E2] border border-[#FF6B00]/40 flex items-center justify-between">
             <div>
-              <p className="text-xs font-bold text-[#1E293B]">Demo Account Pre-filled</p>
-              <p className="text-[11px] text-[#475569]">Tap Sign In below to enter dashboard</p>
+              <p className="text-xs font-bold text-[#171717]">Demo Account Pre-filled</p>
+              <p className="text-[11px] text-[#494949]">Tap Sign In below to enter dashboard</p>
             </div>
             <VeraLogo size="sm" />
           </div>
@@ -1170,7 +1214,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate('forgot_password')}
-              className="text-xs font-semibold text-[#1E293B] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#171717] hover:underline cursor-pointer"
             >
               Forgot Password?
             </button>
@@ -1180,12 +1224,12 @@ export default function App() {
             Sign In
           </Button>
 
-          <p className="text-center text-xs text-[#64748B] pt-2">
+          <p className="text-center text-xs text-[#666666] pt-2">
             New to VERA+?{' '}
             <button
               type="button"
               onClick={() => navigate('signup')}
-              className="font-bold text-[#1E293B] underline cursor-pointer"
+              className="font-bold text-[#171717] underline cursor-pointer"
             >
               Create an account
             </button>
@@ -1218,13 +1262,13 @@ export default function App() {
     };
 
     return (
-      <div className="h-full flex flex-col bg-[#F8FAFC]">
+      <div className="h-full flex flex-col bg-[#FFFFFF]">
         <TopHeader title="Reset Password" subtitle="Recover account access" onBack={goBack} />
         <div className="flex-1 px-5 pt-2 pb-6">
           {!sent ? (
             <form onSubmit={handleReset} className="space-y-4">
               <Card>
-                <p className="text-xs text-[#475569] leading-relaxed">
+                <p className="text-xs text-[#494949] leading-relaxed">
                   Enter the email address associated with your VERA+ profile. We will send a simulated recovery link to reset your password.
                 </p>
               </Card>
@@ -1243,12 +1287,12 @@ export default function App() {
             </form>
           ) : (
             <Card pink className="text-center p-6 space-y-4">
-              <div className="w-14 h-14 rounded-2xl bg-[#1E293B] text-[#C2410C] flex items-center justify-center mx-auto">
+              <div className="w-14 h-14 rounded-2xl bg-[#FF6B00] text-white flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-7 h-7" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[#1E293B]">Check Your Inbox</h3>
-                <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
+                <h3 className="text-base font-bold text-[#171717]">Check Your Inbox</h3>
+                <p className="text-xs text-[#494949] mt-1.5 leading-relaxed">
                   We sent a simulated password reset link to <span className="font-bold">{email}</span>.
                 </p>
               </div>
@@ -1266,72 +1310,76 @@ export default function App() {
   const renderHome = () => {
     const firstName = user.name.split(' ')[0];
     return (
-      <div className="flex-1 overflow-y-auto px-5 pt-2 pb-6 space-y-4">
+      <div className="flex-1 overflow-y-auto px-5 pt-2 pb-6 space-y-4 bg-[#FFF9EC]">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-xs text-[#64748B] font-medium">Good evening,</p>
-            <h1 className="text-xl font-extrabold text-[#1E293B] tracking-tight">{firstName}</h1>
+            <p className="text-xs text-[#666666] font-medium">Good evening,</p>
+            <h1 className="text-xl font-extrabold text-[#171717] tracking-tight">{firstName}</h1>
           </div>
           <button
             onClick={() => navigate('notifications')}
-            className="relative w-10 h-10 rounded-full bg-white border border-[#E2E8F0] flex items-center justify-center cursor-pointer hover:bg-[#FFF3ED]/50"
+            className="relative w-10 h-10 rounded-full bg-white border border-[#EBDDCB] flex items-center justify-center cursor-pointer hover:bg-[#FFF0E2]/50"
             aria-label="Notifications"
           >
-            <Bell className="w-5 h-5 text-[#1E293B]" />
-            <span className="w-2 h-2 rounded-full bg-[#FF6B2B] absolute top-2.5 right-2.5" />
+            <Bell className="w-5 h-5 text-[#171717]" />
+            <span className="w-2 h-2 rounded-full bg-[#FF6B00] absolute top-2.5 right-2.5" />
           </button>
         </div>
 
-        <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white border border-[#E2E8F0]">
+        <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white border border-[#EBDDCB]">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-bold text-[#1E293B]">Protected • NYU Campus Zone</span>
+            <span className="text-xs font-bold text-[#171717]">Protected • Taylors Campus Zone</span>
           </div>
-          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FFF3ED] text-[#1E293B]">
+          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FFF0E2] text-[#171717]">
             {contacts.length} Active
           </span>
         </div>
 
-        {sosActive && (
-  <Card
+        
+{sosActive && (
+  <div
     onClick={() => navigate('sos_confirm')}
-    className="border-none"
-    dark
+    className="rounded-[22px] border border-[#BE123C] bg-[#E11D48] p-4 shadow-sm cursor-pointer animate-[pulse_8s_ease-in-out_infinite]"
   >
-    <div className="flex items-center justify-between">
+    <div className="flex items-center justify-between text-white">
       <div className="flex items-center gap-3">
         <ShieldAlert className="w-6 h-6 shrink-0" />
+
         <div>
           <p className="text-xs font-extrabold uppercase tracking-wider">
             SOS Alert Active
           </p>
+
           <p className="text-[11px] text-white/90">
             Tap to view live dispatch & check-ins
           </p>
         </div>
       </div>
+
       <ChevronRight className="w-5 h-5" />
     </div>
-  </Card>
+  </div>
 )}
+
 
         {activeJourney && !sosActive && (
           <Card onClick={() => navigate('journey')} pink>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#1E293B] text-[#C2410C] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#FF6B00] text-white flex items-center justify-center">
                   <Navigation className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#1E293B]">
+                  <p className="text-xs font-bold text-[#171717]">
                     Active Journey → {activeJourney.dest}
                   </p>
-                  <p className="text-[11px] text-[#475569]">
+                  <p className="text-[11px] text-[#494949]">
                     ETA {Math.ceil(activeJourney.secondsLeft / 60)} min remaining • Tap to manage
                   </p>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-[#1E293B]" />
+              <ChevronRight className="w-4 h-4 text-[#171717]" />
             </div>
           </Card>
         )}
@@ -1343,7 +1391,7 @@ export default function App() {
           />
           <div className="flex items-center justify-between gap-4">
             <div className="space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-[#C2410C] text-[10px] font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-bold uppercase tracking-wider">
                 <Radio className="w-3 h-3" /> Instant Dispatch
               </span>
               <h2 className="text-lg font-extrabold text-white">Emergency SOS</h2>
@@ -1353,7 +1401,10 @@ export default function App() {
             </div>
             <div
               className="w-16 h-16 rounded-full flex flex-col items-center justify-center shrink-0 shadow-lg border-4 border-white/15"
-              style={{ backgroundColor: COLORS.primaryPink, color: COLORS.primaryBlack }}
+              style={{
+  backgroundColor: '#DC2626',
+  color: '#FFFFFF',
+}}
             >
               <ShieldAlert className="w-6 h-6" />
               <span className="text-[10px] font-extrabold mt-0.5">SOS</span>
@@ -1361,14 +1412,22 @@ export default function App() {
           </div>
         </Card>
 
+        <button type="button" onClick={() => setSimulatedCallModal({ name: 'Malaysia Emergency Services (Demo)', number: '999' })} className="flex items-center justify-center gap-3 w-full rounded-2xl bg-[#B42338] text-white font-extrabold text-lg py-4 shadow-md active:scale-[0.98]" aria-label="Preview emergency call to 999">
+          <Phone className="w-6 h-6" /> Call 999 Now
+        </button>
+        <p className="text-[10px] text-center text-[#666666] -mt-2">Demo only — tapping this button does not place a real call.</p>
+        <div className="grid grid-cols-2 gap-3">
+          <button onClick={() => navigate('detection')} className="rounded-2xl bg-[#FFF0E2] border border-[#EBC6A6] p-3 text-left flex items-center gap-2 font-bold text-xs text-[#171717]"><Activity className="w-5 h-5 text-[#FF6B00]" /> Fall & Accident Detection</button>
+          <button onClick={() => navigate('device')} className="rounded-2xl bg-[#FFF0E2] border border-[#EBC6A6] p-3 text-left flex items-center gap-2 font-bold text-xs text-[#171717]"><Bluetooth className="w-5 h-5 text-[#FF6B00]" /> VERA+ Device</button>
+        </div>
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#64748B] mb-2.5">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[#666666] mb-2.5">
             Safety Tools
           </h3>
           <div className="grid grid-cols-2 gap-3">
             <Card onClick={() => navigate('live_location')} className="p-3.5 space-y-2.5">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-[#FFF3ED] text-[#1E293B] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#FF6B00] text-white flex items-center justify-center">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <span
@@ -1380,8 +1439,8 @@ export default function App() {
                 </span>
               </div>
               <div>
-                <p className="text-sm font-bold text-[#1E293B]">Live Location</p>
-                <p className="text-[11px] text-[#64748B] mt-0.5">
+                <p className="text-sm font-bold text-[#171717]">Live Location</p>
+                <p className="text-[11px] text-[#666666] mt-0.5">
                   {isLiveSharing ? `Sharing (${shareDuration})` : 'Tap to share GPS'}
                 </p>
               </div>
@@ -1389,55 +1448,43 @@ export default function App() {
 
             <Card onClick={() => navigate('journey')} className="p-3.5 space-y-2.5">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-[#1E293B] text-[#C2410C] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#FF6B00] text-white flex items-center justify-center">
                   <Navigation className="w-5 h-5" />
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF3ED] text-[#1E293B]">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF0E2] text-[#171717]">
                   ETA
                 </span>
               </div>
               <div>
-                <p className="text-sm font-bold text-[#1E293B]">Journey Safety</p>
-                <p className="text-[11px] text-[#64748B] mt-0.5">Timed walk & check-in</p>
+                <p className="text-sm font-bold text-[#171717]">Journey Safety</p>
+                <p className="text-[11px] text-[#666666] mt-0.5">Timed walk & check-in</p>
               </div>
             </Card>
 
             <Card onClick={() => navigate('contacts')} className="p-3.5 space-y-2.5">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-[#FFF3ED] text-[#1E293B] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#FF6B00] text-white flex items-center justify-center">
                   <Users className="w-5 h-5" />
                 </div>
-                <span className="text-xs font-extrabold text-[#1E293B]">{contacts.length}</span>
+                <span className="text-xs font-extrabold text-[#171717]">{contacts.length}</span>
               </div>
               <div>
-                <p className="text-sm font-bold text-[#1E293B]">Trusted Circle</p>
-                <p className="text-[11px] text-[#64748B] mt-0.5">Family & campus RAs</p>
+                <p className="text-sm font-bold text-[#171717]">Trusted Circle</p>
+                <p className="text-[11px] text-[#666666] mt-0.5">Family & campus RAs</p>
               </div>
             </Card>
 
-            <Card onClick={() => navigate('nearby')} className="p-3.5 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-[#FFF3ED] text-[#1E293B] flex items-center justify-center">
-                  <Compass className="w-5 h-5" />
-                </div>
-                <span className="text-[10px] font-bold text-[#64748B]">0.2 mi</span>
-              </div>
-              <div>
-                <p className="text-sm font-bold text-[#1E293B]">Nearby Help</p>
-                <p className="text-[11px] text-[#64748B] mt-0.5">Police, ER & Safe Havens</p>
-              </div>
-            </Card>
           </div>
         </div>
 
         <div>
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#666666]">
               Recent Activity
             </h3>
             <button
               onClick={() => navigate('activity')}
-              className="text-xs font-bold text-[#1E293B] hover:underline cursor-pointer"
+              className="text-xs font-bold text-[#171717] hover:underline cursor-pointer"
             >
               View All
             </button>
@@ -1450,7 +1497,7 @@ export default function App() {
                 className="p-3 flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-[#FFF3ED] text-[#1E293B] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#FFF0E2] text-[#171717] flex items-center justify-center shrink-0">
                     {act.type === 'journey' ? (
                       <CheckCircle2 className="w-4 h-4" />
                     ) : act.type === 'sos' ? (
@@ -1460,11 +1507,11 @@ export default function App() {
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#1E293B] truncate">{act.title}</p>
-                    <p className="text-[11px] text-[#64748B] truncate">{act.subtitle}</p>
+                    <p className="text-xs font-bold text-[#171717] truncate">{act.title}</p>
+                    <p className="text-[11px] text-[#666666] truncate">{act.subtitle}</p>
                   </div>
                 </div>
-                <span className="text-[10px] font-semibold text-[#64748B] shrink-0">
+                <span className="text-[10px] font-semibold text-[#666666] shrink-0">
                   {act.timestamp.split(',')[0]}
                 </span>
               </Card>
@@ -1503,7 +1550,7 @@ export default function App() {
     };
 
     return (
-      <div className="h-full flex flex-col justify-between bg-[#1E293B] text-white p-5">
+      <div className="h-full flex flex-col justify-between bg-[#FF6B00] text-white p-5">
         <div className="flex items-center justify-between">
           <button
             onClick={goBack}
@@ -1511,7 +1558,7 @@ export default function App() {
           >
             <X className="w-5 h-5" />
           </button>
-          <span className="px-3 py-1 rounded-full bg-white/10 text-[#C2410C] text-xs font-bold">
+          <span className="px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold">
             SIMULATED SOS TRIGGER
           </span>
           <div className="w-10" />
@@ -1520,13 +1567,13 @@ export default function App() {
         <div className="flex flex-col items-center text-center my-auto">
           <div className="relative w-44 h-44 flex items-center justify-center">
             <div
-              className={`absolute inset-0 rounded-full border-4 border-[#FF6B2B]/30 ${
+              className={`absolute inset-0 rounded-full border-4 border-[#FF6B00]/30 ${
                 !paused ? 'animate-ping' : ''
               }`}
             />
-            <div className="w-40 h-40 rounded-full bg-[#1C1C22] border-4 border-[#FF6B2B] flex flex-col items-center justify-center shadow-2xl">
+            <div className="w-40 h-40 rounded-full bg-[#FF0000] border-4 border-black flex flex-col items-center justify-center shadow-2xl">
               <span className="text-5xl font-extrabold text-white">{countdown}</span>
-              <span className="text-[11px] uppercase tracking-widest text-[#C2410C] font-bold mt-1">
+              <span className="text-[11px] uppercase tracking-widest text-black font-bold mt-1">
                 {paused ? 'Paused' : 'Seconds'}
               </span>
             </div>
@@ -1548,7 +1595,7 @@ export default function App() {
             </button>
             <button
               onClick={triggerSOSNow}
-              className="px-4 py-2 rounded-full bg-[#FF6B2B] text-[#1E293B] text-xs font-extrabold cursor-pointer"
+              className="px-4 py-2 rounded-full bg-[#FF6B00] text-white text-xs font-extrabold cursor-pointer"
             >
               Send Immediately
             </button>
@@ -1558,38 +1605,38 @@ export default function App() {
         <div className="space-y-2.5 bg-white/5 border border-white/10 rounded-2xl p-4">
           <div className="flex items-center justify-between text-xs">
             <span className="flex items-center gap-2 text-white/90">
-              <Users className="w-4 h-4 text-[#C2410C]" />
+              <Users className="w-4 h-4 text-[#FF6B00]" />
               Notify Trusted Circle ({contacts.length})
             </span>
             <input
               type="checkbox"
               checked={sosNotifyContacts}
               onChange={(e) => setSosNotifyContacts(e.target.checked)}
-              className="accent-[#FF6B2B] w-4 h-4 cursor-pointer"
+              className="accent-[#FF6B00] w-4 h-4 cursor-pointer"
             />
           </div>
           <div className="flex items-center justify-between text-xs">
             <span className="flex items-center gap-2 text-white/90">
-              <Volume2 className="w-4 h-4 text-[#C2410C]" />
+              <Volume2 className="w-4 h-4 text-[#FF6B00]" />
               Sound Deterrent Alarm
             </span>
             <input
               type="checkbox"
               checked={sosLoudAlarm}
               onChange={(e) => setSosLoudAlarm(e.target.checked)}
-              className="accent-[#FF6B2B] w-4 h-4 cursor-pointer"
+              className="accent-[#FF6B00] w-4 h-4 cursor-pointer"
             />
           </div>
           <div className="flex items-center justify-between text-xs">
             <span className="flex items-center gap-2 text-white/90">
-              <Radio className="w-4 h-4 text-[#C2410C]" />
+              <Radio className="w-4 h-4 text-[#FF6B00]" />
               Stream Simulated Audio & GPS
             </span>
             <input
               type="checkbox"
               checked={sosShareAudio}
               onChange={(e) => setSosShareAudio(e.target.checked)}
-              className="accent-[#FF6B2B] w-4 h-4 cursor-pointer"
+              className="accent-[#FF6B00] w-4 h-4 cursor-pointer"
             />
           </div>
 
@@ -1624,7 +1671,7 @@ export default function App() {
     };
 
     return (
-      <div className="h-full flex flex-col justify-between bg-[#1E293B] text-white p-5 overflow-y-auto relative">
+      <div className="h-full flex flex-col justify-between bg-[#FF6B00] text-white p-5 overflow-y-auto relative">
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E11D48] text-white text-xs font-extrabold animate-pulse">
@@ -1646,10 +1693,10 @@ export default function App() {
             </p>
           </div>
 
-          <SimulatedMap dark heightClass="h-36" />
+          <SimulatedMap heightClass="h-36" />
 
           <div className="space-y-2">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF6B00]">
               Live Delivery Status
             </p>
             {contacts.map((c) => (
@@ -1658,7 +1705,7 @@ export default function App() {
                 className="p-3 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-between"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-full bg-[#FF6B2B] text-[#1E293B] font-bold text-xs flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full bg-[#FF6B00] text-white font-bold text-xs flex items-center justify-center">
                     {c.initials}
                   </div>
                   <div>
@@ -1701,13 +1748,13 @@ export default function App() {
 
         {confirmSafeModal && (
           <div className="absolute inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5 z-30">
-            <div className="bg-white text-[#1E293B] rounded-3xl p-6 w-full space-y-4 shadow-2xl">
-              <div className="w-12 h-12 rounded-2xl bg-[#FFF3ED] text-[#1E293B] flex items-center justify-center mx-auto">
+            <div className="bg-white text-[#171717] rounded-3xl p-6 w-full space-y-4 shadow-2xl">
+              <div className="w-12 h-12 rounded-2xl bg-[#FFF0E2] text-[#171717] flex items-center justify-center mx-auto">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div className="text-center">
                 <h3 className="text-lg font-extrabold">Confirm You Are Safe</h3>
-                <p className="text-xs text-[#64748B] mt-1">
+                <p className="text-xs text-[#666666] mt-1">
                   This will end the active SOS broadcast and notify your contacts that you are safe.
                 </p>
               </div>
@@ -1776,7 +1823,7 @@ export default function App() {
           </Card>
 
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#666666]">
               Sharing Duration
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -1786,8 +1833,8 @@ export default function App() {
                   onClick={() => setShareDuration(dur)}
                   className={`py-2.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                     shareDuration === dur
-                      ? 'bg-[#1E293B] text-[#C2410C] border-[#1E293B]'
-                      : 'bg-white text-[#1E293B] border-[#CBD5E1]'
+                      ? 'bg-[#FF6B00] text-white border-[#FF6B00]'
+                      : 'bg-white text-[#171717] border-[#E8DDCE]'
                   }`}
                 >
                   {dur}
@@ -1797,22 +1844,105 @@ export default function App() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#666666]">
               Sharing With ({contacts.filter((c) => c.liveShared).length}/{contacts.length})
             </label>
-            <Card className="divide-y divide-[#E2E8F0] py-1">
+            <Card className="space-y-3">
+            <div className="flex items-center justify-between"><h3 className="font-extrabold text-sm">Trusted Contacts</h3><button onClick={() => navigate('contacts')} className="text-xs font-bold text-[#FF6B00]">Manage</button></div>
+            {contacts.map(c => <div key={c.id} className="flex items-center justify-between gap-2 border-t border-[#EBDDCB] pt-3">
+              <div className="min-w-0"><p className="font-bold text-sm truncate">{c.name}</p><p className="text-xs text-[#666666]">{c.relationship} • {c.phone}</p></div>
+              <a href={`tel:${c.phone.replace(/[^+\d]/g,'')}`} aria-label={`Call ${c.name}`} className="w-10 h-10 rounded-xl bg-[#FF6B00] text-white flex items-center justify-center shrink-0"><Phone className="w-5 h-5" /></a>
+            </div>)}
+          </Card>
+          <Card className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div><h3 className="font-extrabold text-sm text-[#171717]">Trusted Contacts</h3><p className="text-[11px] text-[#666666]">People to contact in an emergency</p></div>
+              <button onClick={() => navigate('contacts')} className="text-xs font-bold text-[#FF6B00]">Manage</button>
+            </div>
+            {contacts.map((contact) => (
+              <div key={contact.id} className="flex items-center gap-3 border border-[#EBDDCB] rounded-2xl p-3 bg-[#FFF9EC]">
+                <div className="w-9 h-9 shrink-0 rounded-xl bg-[#F2D4B9] text-[#C75300] flex items-center justify-center text-xs font-extrabold">{contact.initials}</div>
+                <div className="flex-1 min-w-0"><p className="text-xs font-bold text-[#171717] truncate">{contact.name}</p><p className="text-[11px] text-[#666666]">{contact.relationship}</p><p className="text-[11px] text-[#494949] truncate">{contact.phone}</p></div>
+                <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`} aria-label={`Call ${contact.name}`} className="w-10 h-10 shrink-0 bg-[#FF6B00] text-white rounded-xl flex items-center justify-center"><Phone className="w-4 h-4" /></a>
+              </div>
+            ))}
+            <Button className="w-full" variant="softPink" onClick={() => navigate('add_contact')} icon={Plus}>Add Trusted Contact</Button>
+          </Card>
+
+          <Card className="divide-y divide-[#EBDDCB] py-1">
+
+{/* TRUSTED CONTACTS IN USER PROFILE */}
+<Card className="space-y-3">
+  <div className="flex items-center justify-between">
+    <h3 className="text-sm font-extrabold text-[#171717]">
+      Trusted Contacts
+    </h3>
+
+    <button
+      onClick={() => navigate('contacts')}
+      className="text-xs font-bold text-[#FF6B00]"
+    >
+      View All
+    </button>
+  </div>
+
+  {contacts.length === 0 ? (
+    <p className="text-xs text-gray-500">
+      No trusted contacts added yet.
+    </p>
+  ) : (
+    <div className="space-y-3">
+      {contacts.map((contact) => (
+        <div
+          key={contact.id}
+          className="flex items-center justify-between gap-3 rounded-2xl border border-[#FFE2C7] bg-white p-3"
+        >
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-[#171717]">
+              {contact.name}
+            </p>
+
+            <p className="text-xs text-gray-500">
+              {contact.relationship}
+            </p>
+
+            <p className="text-xs text-gray-600">
+              {contact.phone}
+            </p>
+          </div>
+
+          <a
+            href={`tel:${contact.phone}`}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FF6B00] text-white"
+            aria-label={`Call ${contact.name}`}
+          >
+            <Phone className="w-5 h-5" />
+          </a>
+        </div>
+      ))}
+    </div>
+  )}
+
+  <button
+    onClick={() => navigate('add_contact')}
+    className="w-full rounded-xl bg-[#FF6B00] py-3 text-sm font-bold text-white"
+  >
+    + Add Trusted Contact
+  </button>
+</Card>
+
               {contacts.map((contact) => (
                 <div key={contact.id} className="py-2.5 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div
-                      className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-[#1E293B]"
+                      className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-[#171717]"
                       style={{ backgroundColor: contact.avatarBg }}
                     >
                       {contact.initials}
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[#1E293B]">{contact.name}</p>
-                      <p className="text-[11px] text-[#64748B]">{contact.relationship}</p>
+                      <p className="text-xs font-bold text-[#171717]">{contact.name}</p>
+                      <p className="text-[11px] text-[#666666]">{contact.relationship}</p>
                     </div>
                   </div>
                   <ToggleSwitch
@@ -1880,7 +2010,34 @@ export default function App() {
           onBack={goBack}
         />
         <div className="flex-1 overflow-y-auto px-5 pb-6 space-y-4">
-          <SimulatedMap mode="journey" showRoute heightClass="h-40" />
+          <SimulatedMap mode="journey" showRoute heightClass="h-40" incidents={incidentReports} onSelectPin={(pin) => showToast(`${pin.category}: ${pin.description || 'Community report'} (demo)`)} />
+          <Card className="space-y-3 border-[#EBC6A6]">
+            <div className="flex items-center justify-between gap-2">
+              <div><p className="font-bold text-sm text-[#171717]">Community Safety Reports</p><p className="text-[11px] text-[#666666]">Red markers show demo incident reports</p></div>
+              <Button size="sm" onClick={() => setShowIncidentForm(!showIncidentForm)} icon={Plus}>Report</Button>
+            </div>
+            {showIncidentForm && <div className="space-y-2">
+              <label className="text-xs font-semibold">Incident type</label>
+              <select value={incidentCategory} onChange={(e) => setIncidentCategory(e.target.value)} className="w-full border border-[#EBC6A6] rounded-xl p-3 text-sm bg-white text-[#171717]">
+                {['Unsafe Area', 'Harassment', 'Accident', 'Suspicious Activity', 'Road Hazard', 'Other'].map(x => <option key={x}>{x}</option>)}
+              </select>
+              <textarea value={incidentDescription} onChange={e => setIncidentDescription(e.target.value)} placeholder="What happened? (demo only; do not enter personal information)" className="w-full rounded-xl border border-[#EBC6A6] p-3 text-sm text-[#171717]" rows={3}/>
+              <Button className="w-full" onClick={() => {
+                if (!incidentDescription.trim()) { showToast('Please describe the incident', 'error'); return; }
+                const i = incidentReports.length;
+                setIncidentReports(prev => [{id: `incident_${Date.now()}`, category: incidentCategory, description: incidentDescription.trim(), x: 20 + (i * 17) % 62, y: 25 + (i * 19) % 52}, ...prev]);
+                setIncidentDescription(''); setShowIncidentForm(false);
+                showToast('Demo report added to your map (not shared online)');
+              }}>Add Demo Report</Button>
+            </div>}
+            {incidentReports.length > 0 && <div className="space-y-2">
+              <p className="text-xs text-[#B42338] font-bold">{incidentReports.length} demo incident(s) marked in red</p>
+              {incidentReports.map((report) => <div key={report.id} className="flex items-start gap-2 p-3 rounded-xl bg-[#FFF7EC] border border-[#F2D4B9]">
+                <MapPin className="w-4 h-4 text-[#B42338] shrink-0 mt-0.5" />
+                <div className="flex-1"><p className="text-xs font-bold text-[#171717]">{report.category}</p><p className="text-xs text-[#494949] break-words">{report.description}</p><p className="text-[10px] text-[#666666] mt-1">Simulated marker • visible only in this demo</p></div>
+              </div>)}
+            </div>}
+          </Card>
 
           {!activeJourney ? (
             <>
@@ -1904,7 +2061,7 @@ export default function App() {
                       key={preset}
                       type="button"
                       onClick={() => setJourneyDest(preset)}
-                      className="px-2.5 py-1 rounded-full bg-[#FFF3ED] text-[#1E293B] text-[11px] font-semibold hover:bg-[#FF6B2B] transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-full bg-[#FFF0E2] text-[#171717] text-[11px] font-semibold hover:bg-[#FF6B00] transition-colors cursor-pointer"
                     >
                       {preset}
                     </button>
@@ -1913,7 +2070,7 @@ export default function App() {
               </Card>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#666666]">
                   Travel Mode
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -1931,8 +2088,8 @@ export default function App() {
                         onClick={() => setTransportMode(m.label)}
                         className={`p-3 rounded-2xl border flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                           active
-                            ? 'bg-[#1E293B] text-[#C2410C] border-[#1E293B]'
-                            : 'bg-white text-[#1E293B] border-[#CBD5E1]'
+                            ? 'bg-[#FF6B00] text-white border-[#FF6B00]'
+                            : 'bg-white text-[#171717] border-[#E8DDCE]'
                         }`}
                       >
                         <MIcon className="w-4 h-4" />
@@ -1944,7 +2101,7 @@ export default function App() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#666666]">
                   Expected Arrival Timer
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -1955,8 +2112,8 @@ export default function App() {
                       onClick={() => setEtaMinutes(mins)}
                       className={`py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                         etaMinutes === mins
-                          ? 'bg-[#FFF3ED] text-[#1E293B] border-[#FF6B2B]'
-                          : 'bg-white text-[#64748B] border-[#CBD5E1]'
+                          ? 'bg-[#FFF0E2] text-[#171717] border-[#FF6B00]'
+                          : 'bg-white text-[#666666] border-[#E8DDCE]'
                       }`}
                     >
                       {mins} mins
@@ -1978,7 +2135,7 @@ export default function App() {
           ) : (
             <Card dark className="p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <span className="px-2.5 py-1 rounded-full bg-[#FF6B2B] text-[#1E293B] text-[10px] font-extrabold uppercase">
+                <span className="px-2.5 py-1 rounded-full bg-[#FF6B00] text-white text-[10px] font-extrabold uppercase">
                   Journey in Progress • {activeJourney.mode}
                 </span>
                 <span className="text-xs text-white/70">Auto-SOS if overdue</span>
@@ -1989,7 +2146,7 @@ export default function App() {
                 <p className="text-4xl font-extrabold tracking-tight text-white mt-1 font-mono">
                   {formatSeconds(activeJourney.secondsLeft)}
                 </p>
-                <p className="text-xs text-[#C2410C] font-semibold mt-1">
+                <p className="text-xs text-white font-semibold mt-1">
                   {activeJourney.origin} → {activeJourney.dest}
                 </p>
               </div>
@@ -2060,7 +2217,7 @@ export default function App() {
           rightAction={
             <button
               onClick={() => navigate('add_contact')}
-              className="w-10 h-10 rounded-full bg-[#1E293B] text-[#C2410C] flex items-center justify-center shadow cursor-pointer"
+              className="w-10 h-10 rounded-full bg-[#FF6B00] text-white flex items-center justify-center shadow cursor-pointer"
               aria-label="Add Contact"
             >
               <Plus className="w-5 h-5" />
@@ -2081,21 +2238,21 @@ export default function App() {
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <div
-                      className="w-11 h-11 rounded-2xl flex items-center justify-center font-extrabold text-sm text-[#1E293B]"
+                      className="w-11 h-11 rounded-2xl flex items-center justify-center font-extrabold text-sm text-[#171717]"
                       style={{ backgroundColor: contact.avatarBg }}
                     >
                       {contact.initials}
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <p className="text-sm font-bold text-[#1E293B]">{contact.name}</p>
+                        <p className="text-sm font-bold text-[#171717]">{contact.name}</p>
                         {contact.isPrimary && (
-                          <span className="px-2 py-0.5 rounded-full bg-[#FFF3ED] text-[#1E293B] text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded-full bg-[#FFF0E2] text-[#171717] text-[10px] font-bold">
                             Primary
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-[#64748B]">
+                      <p className="text-xs text-[#666666]">
                         {contact.relationship} • {contact.phone}
                       </p>
                     </div>
@@ -2104,24 +2261,24 @@ export default function App() {
                   <button
                     onClick={() => togglePrimary(contact.id)}
                     aria-label="Toggle primary status"
-                    className="p-2 rounded-xl hover:bg-[#F8FAFC] cursor-pointer"
+                    className="p-2 rounded-xl hover:bg-[#FFFFFF] cursor-pointer"
                   >
                     <Star
                       className="w-4 h-4"
                       fill={contact.isPrimary ? COLORS.primaryPink : 'none'}
-                      style={{ color: contact.isPrimary ? COLORS.primaryPink : '#64748B' }}
+                      style={{ color: contact.isPrimary ? COLORS.primaryPink : '#999999' }}
                     />
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-[#E2E8F0]">
+                <div className="flex items-center justify-between pt-2 border-t border-[#EBDDCB]">
                   <span className="text-[11px] font-medium text-emerald-700">
                     ● {contact.status}
                   </span>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => showToast(`Simulated safety ping sent to ${contact.name}`)}
-                      className="px-3 py-1.5 rounded-xl bg-[#FFF3ED] text-[#1E293B] text-xs font-bold hover:bg-[#FF6B2B] transition-colors cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-[#FFF0E2] text-[#171717] text-xs font-bold hover:bg-[#FF6B00] transition-colors cursor-pointer"
                     >
                       Ping OK
                     </button>
@@ -2129,7 +2286,7 @@ export default function App() {
                       onClick={() =>
                         setSimulatedCallModal({ name: contact.name, number: contact.phone })
                       }
-                      className="px-3 py-1.5 rounded-xl bg-[#1E293B] text-white text-xs font-bold cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-[#FF6B00] text-white text-xs font-bold cursor-pointer"
                     >
                       Call
                     </button>
@@ -2187,7 +2344,7 @@ export default function App() {
         isPrimary,
         autoShareSOS,
         liveShared: true,
-        avatarBg: '#FFF3ED',
+        avatarBg: '#FFF0E2',
         initials: initials || 'VC',
         status: 'Verified • Ready',
       };
@@ -2215,7 +2372,7 @@ export default function App() {
           />
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-[#1E293B]">Relationship</label>
+            <label className="block text-xs font-semibold text-[#171717]">Relationship</label>
             <div className="grid grid-cols-4 gap-1.5">
               {['Mother', 'Father', 'Roommate', 'Friend'].map((rel) => (
                 <button
@@ -2224,8 +2381,8 @@ export default function App() {
                   onClick={() => setRelationship(rel)}
                   className={`py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                     relationship === rel
-                      ? 'bg-[#1E293B] text-[#C2410C] border-[#1E293B]'
-                      : 'bg-white text-[#1E293B] border-[#CBD5E1]'
+                      ? 'bg-[#FF6B00] text-white border-[#FF6B00]'
+                      : 'bg-white text-[#171717] border-[#E8DDCE]'
                   }`}
                 >
                   {rel}
@@ -2253,7 +2410,7 @@ export default function App() {
             icon={MessageSquare}
           />
 
-          <Card className="divide-y divide-[#E2E8F0] py-1">
+          <Card className="divide-y divide-[#EBDDCB] py-1">
             <ToggleSwitch
               checked={isPrimary}
               onChange={setIsPrimary}
@@ -2301,8 +2458,8 @@ export default function App() {
                 onClick={() => setCategory(cat)}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                   category === cat
-                    ? 'bg-[#1E293B] text-[#C2410C]'
-                    : 'bg-white text-[#475569] border border-[#CBD5E1]'
+                    ? 'bg-[#FF6B00] text-white'
+                    : 'bg-white text-[#494949] border border-[#E8DDCE]'
                 }`}
               >
                 {cat}
@@ -2324,20 +2481,20 @@ export default function App() {
                 <Card
                   key={srv.id}
                   onClick={() => setSelectedService(srv)}
-                  className={isSelected ? 'border-[#1E293B] ring-1 ring-[#1E293B]' : ''}
+                  className={isSelected ? 'border-[#171717] ring-1 ring-[#171717]' : ''}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="inline-block px-2 py-0.5 rounded-full bg-[#FFF3ED] text-[#1E293B] text-[10px] font-bold mb-1">
+                      <span className="inline-block px-2 py-0.5 rounded-full bg-[#FFF0E2] text-[#171717] text-[10px] font-bold mb-1">
                         {srv.category} • {srv.distance}
                       </span>
-                      <h3 className="text-sm font-bold text-[#1E293B]">{srv.name}</h3>
-                      <p className="text-xs text-[#64748B] mt-0.5">{srv.address}</p>
+                      <h3 className="text-sm font-bold text-[#171717]">{srv.name}</h3>
+                      <p className="text-xs text-[#666666] mt-0.5">{srv.address}</p>
                     </div>
                     <span className="text-xs font-bold text-emerald-700 shrink-0">24/7</span>
                   </div>
 
-                  <div className="flex items-center gap-2 mt-3 pt-2.5 border-t border-[#E2E8F0]">
+                  <div className="flex items-center gap-2 mt-3 pt-2.5 border-t border-[#EBDDCB]">
                     <Button
                       variant="softPink"
                       size="sm"
@@ -2399,8 +2556,8 @@ export default function App() {
                 onClick={() => setFilter(tab.id)}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                   filter === tab.id
-                    ? 'bg-[#1E293B] text-[#C2410C]'
-                    : 'bg-white text-[#475569] border border-[#CBD5E1]'
+                    ? 'bg-[#FF6B00] text-white'
+                    : 'bg-white text-[#494949] border border-[#E8DDCE]'
                 }`}
               >
                 {tab.label}
@@ -2420,8 +2577,8 @@ export default function App() {
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                         item.type === 'sos'
-                          ? 'bg-[#1E293B] text-[#C2410C]'
-                          : 'bg-[#FFF3ED] text-[#1E293B]'
+                          ? 'bg-[#FF6B00] text-white'
+                          : 'bg-[#FFF0E2] text-[#171717]'
                       }`}
                     >
                       {item.type === 'journey' ? (
@@ -2433,17 +2590,17 @@ export default function App() {
                       )}
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[#1E293B]">{item.title}</p>
-                      <p className="text-[11px] text-[#64748B]">{item.subtitle}</p>
+                      <p className="text-xs font-bold text-[#171717]">{item.title}</p>
+                      <p className="text-[11px] text-[#666666]">{item.subtitle}</p>
                     </div>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[10px] font-bold text-[#1E293B]">
+                  <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#EBDDCB] text-[10px] font-bold text-[#171717]">
                     {item.status}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-[10px] text-[#64748B] pt-1">
+                <div className="flex items-center justify-between text-[10px] text-[#777777] pt-1">
                   <span>{item.timestamp}</span>
-                  <span className="font-semibold text-[#1E293B]">Tap for details →</span>
+                  <span className="font-semibold text-[#171717]">Tap for details →</span>
                 </div>
               </Card>
             ))}
@@ -2459,6 +2616,13 @@ export default function App() {
     const [bloodType, setBloodType] = useState(user.bloodType);
     const [allergies, setAllergies] = useState(user.allergies);
     const [note, setNote] = useState(user.emergencyNote);
+    const [dob, setDob] = useState(user.dob || '');
+    const [conditions, setConditions] = useState(user.medicalConditions || '');
+    const [medications, setMedications] = useState(user.currentMedication || '');
+    const [surgeries, setSurgeries] = useState(user.surgeries || '');
+    const [disabilities, setDisabilities] = useState(user.disabilities || '');
+    const [photo, setPhoto] = useState(user.photo || '');
+    const age = user.dob ? Math.max(0, new Date().getFullYear() - Number(user.dob.slice(0,4)) - (new Date().toISOString().slice(5,10) < user.dob.slice(5,10) ? 1 : 0)) : '—';
 
     const saveMedical = () => {
       setUser((prev) => ({
@@ -2466,6 +2630,12 @@ export default function App() {
         bloodType,
         allergies,
         emergencyNote: note,
+        dob,
+        medicalConditions: conditions,
+        currentMedication: medications,
+        surgeries,
+        disabilities,
+        photo,
       }));
       setEditingMed(false);
       showToast('Emergency Medical ID updated');
@@ -2479,18 +2649,18 @@ export default function App() {
           rightAction={
             <button
               onClick={() => navigate('settings')}
-              className="w-10 h-10 rounded-full bg-white border border-[#E2E8F0] flex items-center justify-center cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white border border-[#EBDDCB] flex items-center justify-center cursor-pointer"
               aria-label="Settings"
             >
-              <Settings className="w-5 h-5 text-[#1E293B]" />
+              <Settings className="w-5 h-5 text-[#171717]" />
             </button>
           }
         />
         <div className="flex-1 overflow-y-auto px-5 pb-6 space-y-4">
           <Card dark className="p-5">
             <div className="flex items-center gap-3.5">
-              <div className="w-14 h-14 rounded-2xl bg-[#FF6B2B] text-[#1E293B] font-extrabold text-lg flex items-center justify-center">
-                {user.name
+              <div className="w-14 h-14 rounded-2xl bg-[#FFF0E2] text-[#171717] font-extrabold text-lg flex items-center justify-center overflow-hidden">
+                {user.photo ? <img src={user.photo} alt="Profile" className="w-full h-full object-cover" /> : user.name
                   .split(' ')
                   .map((n) => n[0])
                   .join('')
@@ -2498,7 +2668,7 @@ export default function App() {
               </div>
               <div>
                 <h2 className="text-base font-extrabold text-white">{user.name}</h2>
-                <p className="text-xs text-[#C2410C] font-medium">{user.university}</p>
+                <p className="text-xs text-[#FF6B00] font-medium">{user.university}</p>
                 <p className="text-[11px] text-white/60 mt-0.5">{user.email}</p>
               </div>
             </div>
@@ -2509,7 +2679,7 @@ export default function App() {
                 <p className="text-[10px] text-white/60">Safe Journeys</p>
               </div>
               <div>
-                <p className="text-base font-extrabold text-[#C2410C]">{contacts.length}</p>
+                <p className="text-base font-extrabold text-[#171717]">{contacts.length}</p>
                 <p className="text-[10px] text-white/60">Trusted Circle</p>
               </div>
               <div>
@@ -2519,17 +2689,32 @@ export default function App() {
             </div>
           </Card>
 
+          <Card className="space-y-3">
+            <h3 className="font-extrabold text-sm text-[#171717]">Personal Information</h3>
+            <div className="grid grid-cols-2 gap-2 text-xs">
+              <div><span className="text-[#666666]">Full Name</span><p className="font-bold">{user.name}</p></div>
+              <div><span className="text-[#666666]">Date of Birth</span><p className="font-bold">{user.dob || 'Not provided'}</p></div>
+              <div><span className="text-[#666666]">Age</span><p className="font-bold">{age}</p></div>
+              <div><span className="text-[#666666]">Blood Type</span><p className="font-bold">{user.bloodType || 'Not provided'}</p></div>
+            </div>
+            <label className="text-xs font-semibold text-[#171717] flex items-center gap-2 cursor-pointer"><Camera className="w-4 h-4 text-[#FF6B00]" /> Upload Profile Picture
+              <input type="file" accept="image/*" className="hidden" onChange={e => {const f=e.target.files?.[0]; if(f && f.size < 2_000_000){ const reader=new FileReader();reader.onload=()=>{setPhoto(reader.result);setUser(prev=>({...prev,photo:reader.result}));};reader.readAsDataURL(f);}else if(f)showToast('Choose an image smaller than 2 MB','error');}} />
+            </label>
+            <label className="text-xs font-semibold text-[#171717]">Date of Birth
+              <input type="date" value={dob} onChange={e=>{setDob(e.target.value);setUser(prev=>({...prev,dob:e.target.value}));}} className="block w-full mt-1 rounded-xl border border-[#EBC6A6] p-2 text-[#171717]" />
+            </label>
+          </Card>
           <Card pink className="space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Heart className="w-4 h-4 text-[#1E293B]" fill={COLORS.primaryPink} />
-                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#1E293B]">
+                <Heart className="w-4 h-4 text-[#171717]" fill={COLORS.primaryPink} />
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#171717]">
                   Emergency Medical ID
                 </h3>
               </div>
               <button
                 onClick={() => (editingMed ? saveMedical() : setEditingMed(true))}
-                className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#1E293B] text-white cursor-pointer"
+                className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#FF6B00] text-white cursor-pointer"
               >
                 {editingMed ? 'Save' : 'Edit'}
               </button>
@@ -2538,30 +2723,42 @@ export default function App() {
             {!editingMed ? (
               <div className="space-y-1.5 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-[#475569]">Blood Type:</span>
-                  <span className="font-bold text-[#1E293B]">{user.bloodType}</span>
+                  <span className="text-[#494949]">Blood Type:</span>
+                  <span className="font-bold text-[#171717]">{user.bloodType}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#475569]">Allergies:</span>
-                  <span className="font-bold text-[#1E293B]">{user.allergies}</span>
+                  <span className="text-[#494949]">Allergies:</span>
+                  <span className="font-bold text-[#171717]">{user.allergies}</span>
                 </div>
+                {[
+                  ['Medical Conditions', user.medicalConditions],
+                  ['Current Medication', user.currentMedication],
+                  ['Major Surgeries', user.surgeries],
+                  ['Disabilities', user.disabilities],
+                ].map(([label, value]) => <div key={label} className="flex justify-between gap-2"><span className="text-[#494949]">{label}:</span><span className="font-bold text-right text-[#171717]">{value || 'Not provided'}</span></div>)}
                 <div className="pt-1">
-                  <span className="text-[#475569] block">Responder Note:</span>
-                  <span className="font-semibold text-[#1E293B]">{user.emergencyNote}</span>
+                  <span className="text-[#494949] block">Additional Responder Notes:</span>
+                  <span className="font-semibold text-[#171717]">{user.emergencyNote}</span>
                 </div>
               </div>
             ) : (
               <div className="space-y-2">
                 <InputField label="Blood Type" value={bloodType} onChange={setBloodType} />
                 <InputField label="Allergies" value={allergies} onChange={setAllergies} />
-                <InputField label="Responder Note" value={note} onChange={setNote} />
+                <InputField label="Medical Conditions" value={conditions} onChange={setConditions} />
+                <InputField label="Current Medication" value={medications} onChange={setMedications} />
+                <InputField label="Previous Major Surgeries" value={surgeries} onChange={setSurgeries} />
+                <InputField label="Disabilities" value={disabilities} onChange={setDisabilities} />
+                <InputField label="Additional Responder Notes" value={note} onChange={setNote} />
               </div>
             )}
           </Card>
 
-          <Card className="divide-y divide-[#E2E8F0] py-1">
+          <Card className="divide-y divide-[#EBDDCB] py-1">
             {[
               { label: 'Activity History', icon: Clock, target: 'activity' },
+              { label: 'VERA+ Device', icon: Bluetooth, target: 'device' },
+              { label: 'Fall & Accident Detection', icon: Activity, target: 'detection' },
               { label: 'Notification Preferences', icon: Bell, target: 'notifications' },
               { label: 'Safety & App Settings', icon: Settings, target: 'settings' },
             ].map((row) => {
@@ -2573,12 +2770,12 @@ export default function App() {
                   className="w-full py-3 flex items-center justify-between text-left cursor-pointer hover:opacity-80"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center">
-                      <RIcon className="w-4 h-4 text-[#1E293B]" />
+                    <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] border border-[#EBDDCB] flex items-center justify-center">
+                      <RIcon className="w-4 h-4 text-[#171717]" />
                     </div>
-                    <span className="text-xs font-bold text-[#1E293B]">{row.label}</span>
+                    <span className="text-xs font-bold text-[#171717]">{row.label}</span>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#64748B]" />
+                  <ChevronRight className="w-4 h-4 text-[#777777]" />
                 </button>
               );
             })}
@@ -2609,7 +2806,7 @@ export default function App() {
         onBack={goBack}
       />
       <div className="flex-1 overflow-y-auto px-5 pb-6 space-y-4">
-        <Card className="divide-y divide-[#E2E8F0] py-1">
+        <Card className="divide-y divide-[#EBDDCB] py-1">
           <ToggleSwitch
             checked={settingsState.shakeToSOS}
             onChange={(v) => setSettingsState((s) => ({ ...s, shakeToSOS: v }))}
@@ -2644,8 +2841,8 @@ export default function App() {
 
         <Card className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <Globe className="w-4 h-4 text-[#1E293B]" />
-            <span className="text-xs font-bold text-[#1E293B]">App Language</span>
+            <Globe className="w-4 h-4 text-[#171717]" />
+            <span className="text-xs font-bold text-[#171717]">App Language</span>
           </div>
           <select
             value={settingsState.language}
@@ -2653,7 +2850,7 @@ export default function App() {
               setSettingsState((s) => ({ ...s, language: e.target.value }));
               showToast(`Language set to ${e.target.value}`);
             }}
-            className="text-xs font-bold bg-[#FFF3ED] text-[#1E293B] px-3 py-1.5 rounded-xl outline-none cursor-pointer"
+            className="text-xs font-bold bg-[#FFF0E2] text-[#171717] px-3 py-1.5 rounded-xl outline-none cursor-pointer"
           >
             <option>English (US)</option>
             <option>Español</option>
@@ -2683,7 +2880,7 @@ export default function App() {
         onBack={goBack}
       />
       <div className="flex-1 overflow-y-auto px-5 pb-6 space-y-4">
-        <Card className="divide-y divide-[#E2E8F0] py-1">
+        <Card className="divide-y divide-[#EBDDCB] py-1">
           <ToggleSwitch
             checked={notifState.pushAlerts}
             onChange={(v) => setNotifState((n) => ({ ...n, pushAlerts: v }))}
@@ -2718,13 +2915,76 @@ export default function App() {
 
         <Card pink className="flex items-center justify-between">
           <div>
-            <p className="text-xs font-bold text-[#1E293B]">Quiet Hours (Non-Urgent)</p>
-            <p className="text-[11px] text-[#475569]">{notifState.quietHours}</p>
+            <p className="text-xs font-bold text-[#171717]">Quiet Hours (Non-Urgent)</p>
+            <p className="text-[11px] text-[#494949]">{notifState.quietHours}</p>
           </div>
-          <span className="px-2.5 py-1 rounded-full bg-[#1E293B] text-[#C2410C] text-[10px] font-bold">
+          <span className="px-2.5 py-1 rounded-full bg-[#FF6B00] text-white text-[10px] font-bold">
             SOS Always Active
           </span>
         </Card>
+      </div>
+    </div>
+  );
+
+  // 19. DEVICE CONNECTION — prototype simulation, no hardware pairing
+  const renderDevice = () => (
+    <div className="flex-1 flex flex-col overflow-hidden">
+      <TopHeader title="VERA+ Device" subtitle="Bluetooth safety remote • prototype" onBack={goBack} />
+      <div className="flex-1 overflow-y-auto px-5 pb-6 space-y-4 bg-[#FFF9EC]">
+        <Card className="text-center p-6 space-y-3">
+          
+<div className="w-full flex items-center justify-center py-3">
+  <img
+    src="/vera-remote.png"
+    alt="VERA+ Safety Keychain"
+    className="w-44 h-44 object-contain"
+  />
+</div>
+
+          <h2 className="text-lg font-extrabold">VERA+ Safety Keychain</h2>
+          <p className={`text-sm font-bold ${deviceConnected ? 'text-emerald-600' : 'text-[#E11D48]'}`}>{deviceConnected ? '● Connected (simulated)' : '○ Not Connected'}</p>
+          <p className="text-xs text-[#666666]">Bluetooth Low Energy • Demo connection</p>
+          <Button className="w-full" onClick={() => {setDeviceConnected(v=>!v);if (!deviceConnected) setLastDeviceLinked(new Date().toLocaleString());showToast(deviceConnected ? 'Demo device disconnected' : 'Demo device connected');}}>{deviceConnected ? 'Disconnect Device' : 'Connect Demo Device'}</Button>
+        </Card>
+        <Card className="space-y-3 text-sm">
+          <div className="flex justify-between"><span>Connection</span><strong>{deviceConnected ? 'Linked (demo)' : 'Not linked'}</strong></div>
+          <div className="flex justify-between"><span>Last linked</span><strong className="text-xs">{lastDeviceLinked}</strong></div>
+          <div className="flex justify-between"><span>Battery</span><strong>{deviceConnected ? '85% (demo)' : 'Unavailable'}</strong></div>
+          <div className="flex justify-between"><span>Device Type</span><strong>VERA+ Remote / NFC</strong></div>
+        </Card>
+        <p className="text-xs text-[#666666] leading-relaxed">This is a UI simulation. It does not pair with Bluetooth hardware or read a real battery. Actual connectivity requires supported hardware and a compatible mobile runtime.</p>
+      </div>
+    </div>
+  );
+
+  // 20. FALL & ACCIDENT DETECTION — simulated alerts
+  const renderDetection = () => (
+    <div className="flex-1 flex flex-col overflow-hidden">
+      <TopHeader title="Fall & Accident Detection" subtitle="Safety monitoring • simulated prototype" onBack={goBack} />
+      <div className="flex-1 overflow-y-auto px-5 pb-6 space-y-4 bg-[#FFF9EC]">
+        <Card className="space-y-3"><div className="flex items-center gap-3"><Activity className="text-[#FF6B00]"/><div><p className="font-extrabold">Fall Detection</p><p className="text-xs text-[#666666]">Simulated sensor-triggered alert</p></div></div>
+          <ToggleSwitch checked={fallDetectionOn} onChange={setFallDetectionOn} label={fallDetectionOn ? 'Enabled (demo)' : 'Disabled'} description="Enable a simulated fall-detection scenario" />
+          <Button className="w-full" disabled={!fallDetectionOn} onClick={() => startDetectionDemo('Fall')}>Simulate a Fall</Button>
+        </Card>
+        <Card className="space-y-3"><div className="flex items-center gap-3"><Car className="text-[#FF6B00]"/><div><p className="font-extrabold">Accident Detection</p><p className="text-xs text-[#666666]">Simulated impact-detection alert</p></div></div>
+          <ToggleSwitch checked={accidentDetectionOn} onChange={setAccidentDetectionOn} label={accidentDetectionOn ? 'Enabled (demo)' : 'Disabled'} description="Enable a simulated accident-detection scenario" />
+          <Button className="w-full" disabled={!accidentDetectionOn} onClick={() => startDetectionDemo('Accident')}>Simulate an Accident</Button>
+        </Card>
+        {detectionAlert && <Card className="border-2 border-[#E11D48] space-y-3 text-center">
+          <Siren className="w-10 h-10 text-[#E11D48] mx-auto" />
+          <h3 className="font-extrabold text-lg">Possible {detectionAlert} Detected</h3>
+          <p className="text-sm text-[#666666]">Are you safe? Select a response before the simulated alert escalates.</p>
+          <div className="rounded-xl bg-[#FFF0E2] p-3" role="status" aria-live="polite">
+            <p className="text-3xl font-extrabold text-[#B42338]">{detectionSeconds}s</p>
+            <p className="text-xs text-[#494949]">Until simulated SOS escalation</p>
+            <div className="h-2 rounded-full bg-[#EBC6A6] overflow-hidden mt-2"><div className="h-full bg-[#B42338] transition-all duration-1000" style={{width: `${(detectionSeconds / 15) * 100}%`}} /></div>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <button className="rounded-xl bg-emerald-600 text-white p-3 font-bold" onClick={() => {setDetectionAlert(null);logActivity('sos', 'Detection Cancelled (Demo)', 'User confirmed they are OK', 'Cancelled', 'No real notification was sent.');showToast('False alarm cancelled (demo)');}}>I'm OK</button>
+            <button className="rounded-xl bg-[#E11D48] text-white p-3 font-bold" onClick={() => {setDetectionAlert(null);setSosActive(true);logActivity('sos','Detection Help Requested (Demo)',`${detectionAlert} alert`, 'Active Alert (Simulated)','User requested help from the simulated detection flow. No real notification was sent.');navigate('sos_confirm');}}>Need Help</button>
+          </div>
+        </Card>}
+        <p className="text-xs text-[#666666]">No real fall/accident sensing, automatic emergency call, or dispatch is active. The prototype demonstrates the confirmation and escalation screens.</p>
       </div>
     </div>
   );
@@ -2767,6 +3027,10 @@ export default function App() {
         return renderSettings();
       case 'notifications':
         return renderNotifications();
+      case 'device':
+        return renderDevice();
+      case 'detection':
+        return renderDetection();
       default:
         return renderHome();
     }
@@ -2783,34 +3047,36 @@ export default function App() {
     'profile',
     'settings',
     'notifications',
+    'device',
+    'detection',
   ].includes(screen);
 
   const isDarkStatusBar = ['splash', 'sos', 'sos_confirm'].includes(screen);
 
   return (
-    <div className="min-h-screen w-full bg-[#F8FAFC] text-[#1E293B] flex flex-col lg:flex-row items-center justify-center p-4 lg:p-8 gap-8 font-sans">
+    <div className="min-h-screen w-full bg-[#F7F1E8] text-[#171717] flex flex-col lg:flex-row items-center justify-center p-4 lg:p-8 gap-8 font-sans">
       {/* iPHONE 14/15 PRO VIEWPORT (390 x 844) */}
       <div className="relative shrink-0">
-        <div className="w-[390px] h-[844px] rounded-[54px] bg-[#1E293B] p-[11px] shadow-[0_30px_80px_-15px_rgba(17,17,17,0.35)] border-[3px] border-[#2C2C32] relative">
-          <div className="w-[3px] h-10 bg-[#2C2C32] rounded-l absolute -left-[6px] top-32" />
-          <div className="w-[3px] h-14 bg-[#2C2C32] rounded-l absolute -left-[6px] top-48" />
-          <div className="w-[3px] h-14 bg-[#2C2C32] rounded-l absolute -left-[6px] top-64" />
-          <div className="w-[3px] h-20 bg-[#2C2C32] rounded-r absolute -right-[6px] top-48" />
+        <div className="w-[390px] h-[844px] rounded-[54px] bg-[#171717] p-[11px] shadow-[0_30px_80px_-15px_rgba(17,17,17,0.35)] border-[3px] border-[#292929] relative">
+          <div className="w-[3px] h-10 bg-[#292929] rounded-l absolute -left-[6px] top-32" />
+          <div className="w-[3px] h-14 bg-[#292929] rounded-l absolute -left-[6px] top-48" />
+          <div className="w-[3px] h-14 bg-[#292929] rounded-l absolute -left-[6px] top-64" />
+          <div className="w-[3px] h-20 bg-[#292929] rounded-r absolute -right-[6px] top-48" />
 
           <div
             className={`w-full h-full rounded-[43px] overflow-hidden flex flex-col relative ${
-              isDarkStatusBar ? 'bg-[#1E293B]' : 'bg-[#F8FAFC]'
+              isDarkStatusBar ? 'bg-[#FF6B00]' : 'bg-[#FFFFFF]'
             }`}
           >
             {/* Status Bar + Dynamic Island */}
             <div
               className={`px-6 pt-3 pb-2 flex items-center justify-between text-xs font-bold shrink-0 z-30 select-none ${
-                isDarkStatusBar ? 'text-white' : 'text-[#1E293B]'
+                isDarkStatusBar ? 'text-white' : 'text-[#171717]'
               }`}
             >
               <span>9:41</span>
               <div className="w-[126px] h-[30px] bg-black rounded-full flex items-center justify-center gap-1.5 px-2.5 shadow-inner border border-white/10">
-                <span className="w-2 h-2 rounded-full bg-[#FF6B2B] animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#FF6B00] animate-pulse" />
                 <span className="text-[9px] font-bold tracking-wider text-white/90 uppercase">
                   SIMULATED
                 </span>
@@ -2835,21 +3101,21 @@ export default function App() {
 
             <div
               className={`pb-2 pt-0.5 flex justify-center shrink-0 ${
-                isDarkStatusBar ? 'bg-[#1E293B]' : showBottomNav ? 'bg-white' : 'bg-[#F8FAFC]'
+                isDarkStatusBar ? 'bg-[#FF6B00]' : showBottomNav ? 'bg-white' : 'bg-[#FFFFFF]'
               }`}
             >
               <div
                 className={`w-32 h-1 rounded-full ${
-                  isDarkStatusBar ? 'bg-white/30' : 'bg-[#1E293B]/20'
+                  isDarkStatusBar ? 'bg-white/30' : 'bg-[#171717]/20'
                 }`}
               />
             </div>
 
             {toast && (
               <div className="absolute top-14 left-4 right-4 z-40">
-                <div className="px-4 py-3 rounded-2xl bg-[#1E293B] text-white text-xs font-semibold shadow-xl border border-[#FF6B2B]/40 flex items-center justify-between gap-2">
+                <div className="px-4 py-3 rounded-2xl bg-[#FF6B00] text-white text-xs font-semibold shadow-xl border border-[#FF6B00]/40 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#FF6B2B] shrink-0" />
+                    <span className="w-2 h-2 rounded-full bg-[#FF6B00] shrink-0" />
                     <span>{toast.message}</span>
                   </div>
                   <button
@@ -2866,25 +3132,25 @@ export default function App() {
               <div className="absolute inset-0 bg-black/60 backdrop-blur-xs flex items-end p-4 z-40">
                 <div className="bg-white rounded-3xl p-5 w-full space-y-3 shadow-2xl">
                   <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3ED] text-[#1E293B] text-[10px] font-bold uppercase">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF0E2] text-[#171717] text-[10px] font-bold uppercase">
                       {selectedActivityModal.status}
                     </span>
                     <button
                       onClick={() => setSelectedActivityModal(null)}
-                      className="p-1.5 rounded-full bg-[#F8FAFC] cursor-pointer"
+                      className="p-1.5 rounded-full bg-[#FFFFFF] cursor-pointer"
                     >
                       <X className="w-4 h-4" />
                     </button>
                   </div>
                   <div>
-                    <h3 className="text-base font-extrabold text-[#1E293B]">
+                    <h3 className="text-base font-extrabold text-[#171717]">
                       {selectedActivityModal.title}
                     </h3>
-                    <p className="text-xs text-[#64748B] mt-0.5">
+                    <p className="text-xs text-[#666666] mt-0.5">
                       {selectedActivityModal.timestamp}
                     </p>
                   </div>
-                  <p className="text-xs text-[#475569] leading-relaxed bg-[#F8FAFC] p-3 rounded-2xl border border-[#E2E8F0]">
+                  <p className="text-xs text-[#494949] leading-relaxed bg-[#FFFFFF] p-3 rounded-2xl border border-[#EBDDCB]">
                     {selectedActivityModal.details}
                   </p>
                   <Button
@@ -2899,12 +3165,12 @@ export default function App() {
             )}
 
             {simulatedCallModal && (
-              <div className="absolute inset-0 bg-[#1E293B]/95 backdrop-blur-md text-white flex flex-col items-center justify-between p-8 z-50">
+              <div className="absolute inset-0 bg-[#171717]/95 backdrop-blur-md text-white flex flex-col items-center justify-between p-8 z-50">
                 <div className="text-center pt-8">
-                  <span className="px-3 py-1 rounded-full bg-white/10 text-[#C2410C] text-[10px] font-bold uppercase tracking-widest">
+                  <span className="px-3 py-1 rounded-full bg-white/20 text-white text-[10px] font-bold uppercase tracking-widest">
                     Simulated Voice Call
                   </span>
-                  <div className="w-20 h-20 rounded-full bg-[#FF6B2B] text-[#1E293B] flex items-center justify-center mx-auto mt-6 shadow-lg">
+                  <div className="w-20 h-20 rounded-full bg-[#FF6B00] text-white flex items-center justify-center mx-auto mt-6 shadow-lg">
                     <Phone className="w-9 h-9" />
                   </div>
                   <h3 className="text-xl font-extrabold mt-4">{simulatedCallModal.name}</h3>
@@ -2927,49 +3193,49 @@ export default function App() {
       </div>
 
       {/* FIGMA-STYLE PROTOTYPE INSPECTOR & 18-SCREEN FLOW MAP SIDEBAR */}
-      <div className="w-full max-w-[440px] bg-white rounded-[28px] border border-[#CBD5E1] shadow-sm p-6 space-y-5">
+      <div className="w-full max-w-[440px] bg-white rounded-[28px] border border-[#E8DDCE] shadow-sm p-6 space-y-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <VeraLogo size="sm" />
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748B] block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#666666] block">
                 Interactive Prototype Inspector
               </span>
             </div>
           </div>
           <button
             onClick={() => setShowFlowDrawer(!showFlowDrawer)}
-            className="px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold text-[#1E293B] flex items-center gap-1.5 cursor-pointer hover:bg-[#FFF3ED]/60"
+            className="px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#EBDDCB] text-xs font-bold text-[#171717] flex items-center gap-1.5 cursor-pointer hover:bg-[#FFF0E2]/60"
           >
             <Layers className="w-3.5 h-3.5" />
             {showFlowDrawer ? 'Collapse' : 'Expand'}
           </button>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2.5">
+        <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#EBDDCB] space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#666666]">
               Design System Tokens
             </span>
-            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FFF3ED] text-[#1E293B]">
-              390 × 844 iOS
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FFF0E2] text-[#171717]">
+              390 × 844
             </span>
           </div>
           <div className="grid grid-cols-4 gap-2">
             {[
-              { name: 'Primary Pink', hex: '#FF6B2B', darkText: true },
-              { name: 'Primary Black', hex: '#1E293B', darkText: false },
-              { name: 'Light Pink', hex: '#FFF3ED', darkText: true },
+              { name: 'Bright Orange', hex: '#FF6B00', darkText: false },
+              { name: 'Deep Orange', hex: '#E85D00', darkText: false },
+              { name: 'Soft Orange', hex: '#FFF0E2', darkText: true },
               { name: 'Pure White', hex: '#FFFFFF', darkText: true, border: true },
             ].map((token) => (
               <div
                 key={token.hex}
                 className={`p-2 rounded-xl text-center ${
-                  token.border ? 'border border-[#CBD5E1]' : ''
+                  token.border ? 'border border-[#E8DDCE]' : ''
                 }`}
                 style={{
                   backgroundColor: token.hex,
-                  color: token.darkText ? '#1E293B' : '#FFFFFF',
+                  color: token.darkText ? '#171717' : '#FFFFFF',
                 }}
               >
                 <p className="text-[10px] font-extrabold">{token.hex}</p>
@@ -2982,17 +3248,17 @@ export default function App() {
         {showFlowDrawer && (
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#1E293B]">
+              <span className="text-xs font-bold text-[#171717]">
                 18-Screen Prototype Flow Map
               </span>
-              <span className="text-[11px] text-[#64748B]">Click any screen to jump</span>
+              <span className="text-[11px] text-[#666666]">Click any screen to jump</span>
             </div>
 
             <div className="max-h-[430px] overflow-y-auto pr-1 space-y-3">
               {['Auth & Intro', 'Core Safety', 'Network & Services', 'Account & Logs'].map(
                 (group) => (
                   <div key={group} className="space-y-1.5">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#777777]">
                       {group}
                     </p>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -3007,15 +3273,15 @@ export default function App() {
                             }}
                             className={`px-3 py-2 rounded-xl text-left text-xs transition-all flex items-center gap-2 cursor-pointer border ${
                               active
-                                ? 'bg-[#1E293B] text-white border-[#1E293B] font-bold shadow-xs'
-                                : 'bg-white text-[#1E293B] border-[#E2E8F0] hover:border-[#FF6B2B] font-medium'
+                                ? 'bg-[#FF6B00] text-white border-[#FF6B00] font-bold shadow-xs'
+                                : 'bg-white text-[#171717] border-[#EBDDCB] hover:border-[#FF6B00] font-medium'
                             }`}
                           >
                             <span
                               className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
                                 active
-                                  ? 'bg-[#FF6B2B] text-[#1E293B] font-bold'
-                                  : 'bg-[#FFF3ED] text-[#1E293B]'
+                                  ? 'bg-[#FF6B00] text-white font-bold'
+                                  : 'bg-[#FFF0E2] text-[#171717]'
                               }`}
                             >
                               {s.num}
@@ -3032,11 +3298,11 @@ export default function App() {
           </div>
         )}
 
-        <div className="pt-2 border-t border-[#E2E8F0] flex items-center justify-between text-[11px] text-[#64748B]">
+        <div className="pt-2 border-t border-[#EBDDCB] flex items-center justify-between text-[11px] text-[#666666]">
           <span>All GPS, SOS & calls are simulated for demo purposes.</span>
           <button
             onClick={resetPrototype}
-            className="font-bold text-[#1E293B] hover:underline shrink-0 ml-2 cursor-pointer"
+            className="font-bold text-[#171717] hover:underline shrink-0 ml-2 cursor-pointer"
           >
             Reset Demo
           </button>

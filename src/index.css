@@ -12,3 +12,83 @@ body,
 * {
   box-sizing: border-box;
 }
+
+
+/* VERA+ Orange Card Text */
+
+.vera-orange-card {
+  color: #FFFFFF;
+}
+
+/* White text with black outline */
+.vera-orange-card :is(h1, h2, h3, h4, p, span) {
+  color: #FFFFFF;
+  -webkit-text-stroke: 0.6px #171717;
+  paint-order: stroke fill;
+}
+
+/* Stronger headings */
+.vera-orange-card :is(h1, h2, h3, h4) {
+  -webkit-text-stroke: 1.2px #171717;
+}
+
+/* Preserve normal text in nested white/cream cards */
+.vera-orange-card :is(
+  .bg-white,
+  .bg-\[\#FFF0E2\],
+  input,
+  textarea,
+  select
+),
+.vera-orange-card :is(
+  .bg-white,
+  .bg-\[\#FFF0E2\]
+) :is(h1, h2, h3, h4, p, span) {
+  color: #171717;
+  -webkit-text-stroke: 0;
+}
+
+/* Form inputs remain readable */
+input,
+textarea,
+select {
+  color: #171717;
+  -webkit-text-stroke: 0;
+}
+
+/* VERA+ — black text on orange surfaces */
+.vera-orange-card,
+.vera-orange-card :is(h1, h2, h3, h4, p, span) {
+  color: #171717;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+
+/* Orange buttons with black text */
+button.bg-\[\#FF6B00\],
+button.bg-\[\#FF6B00\] * {
+  color: #171717;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+
+/* VERA+ - Black text on orange backgrounds */
+
+.bg-\[\#FF6B00\] .text-white,
+.bg-\[\#FF6B00\] .text-white\/90,
+.bg-\[\#FF6B00\] .text-white\/80,
+.bg-\[\#FF6B00\] .text-white\/70,
+.bg-\[\#FF6B00\] .text-white\/65,
+.bg-\[\#FF6B00\] .text-white\/60 {
+  color: #171717 !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+}
+
+/* Black text on orange buttons */
+button.bg-\[\#FF6B00\],
+button.bg-\[\#FF6B00\] * {
+  color: #171717 !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+}
