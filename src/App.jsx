@@ -164,17 +164,6 @@ const INITIAL_ACTIVITIES = [
 
 const EMERGENCY_SERVICES = [
   {
-    id: 's1',
-    name: 'Taylors University Campus Safety Command',
-    category: 'Campus Security',
-    distance: '0.2 mi',
-    eta: '3 min walk',
-    address: '561 LaGuardia Pl, New York',
-    phone: '+1 (212) 998-2222',
-    open247: true,
-    coords: { x: 58, y: 42 },
-  },
-  {
     id: 's2',
     name: 'Washington Sq Safe Haven Café',
     category: 'Safe Havens',
@@ -694,6 +683,13 @@ export default function App() {
   const [activeJourney, setActiveJourney] = useState(null);
 
   const [sosActive, setSosActive] = useState(false);
+  const [sosWaitingSeconds, setSosWaitingSeconds] = useState(0);
+  const [sosAcknowledged, setSosAcknowledged] = useState(false);
+  useEffect(() => {
+    if (!sosActive || sosAcknowledged) return;
+    const timer = setInterval(() => setSosWaitingSeconds((n) => n + 1), 1000);
+    return () => clearInterval(timer);
+  }, [sosActive, sosAcknowledged]);
   const [sosLoudAlarm, setSosLoudAlarm] = useState(true);
   const [sosShareAudio, setSosShareAudio] = useState(true);
   const [sosNotifyContacts, setSosNotifyContacts] = useState(true);
@@ -789,6 +785,8 @@ export default function App() {
     setActivities(INITIAL_ACTIVITIES);
     setActiveJourney(null);
     setSosActive(false);
+    setSosWaitingSeconds(0);
+    setSosAcknowledged(false);
     setDeviceConnected(false);
     setLastDeviceLinked('Never linked');
     setFallDetectionOn(false);
@@ -1538,11 +1536,13 @@ export default function App() {
     }, [countdown, paused]);
 
     const triggerSOSNow = () => {
+      setSosWaitingSeconds(0);
+      setSosAcknowledged(false);
       setSosActive(true);
       logActivity(
         'sos',
         'Emergency SOS Activated',
-        `Dispatched to ${contacts.length} Trusted Contacts`,
+        `Simulated alert for ${contacts.length} Trusted Contacts`,
         'Active Alert (Simulated)',
         'Simulated emergency alert triggered with GPS coordinates (40.7295° N, 73.9965° W) and live telemetry.'
       );
@@ -1583,7 +1583,7 @@ export default function App() {
             {paused ? 'SOS Countdown Paused' : 'Sending Emergency Alert...'}
           </h2>
           <p className="text-xs text-white/70 mt-1.5 max-w-[260px]">
-            Your trusted contacts & campus security will receive your simulated live GPS location.
+            Your trusted contacts will receive your simulated live GPS location.
           </p>
 
           <div className="flex items-center gap-2.5 mt-4">
@@ -1658,15 +1658,17 @@ export default function App() {
 
     const resolveSOS = () => {
       setSosActive(false);
+      setSosWaitingSeconds(0);
+      setSosAcknowledged(false);
       setConfirmSafeModal(false);
       logActivity(
         'sos',
         'SOS Resolved — Marked Safe',
-        'All contacts notified you are safe',
+        'Simulated safety confirmation',
         'Safe • Resolved',
         'User confirmed safety PIN and ended simulated emergency session.'
       );
-      showToast('Marked Safe • Trusted Circle notified');
+      showToast('Marked Safe • Demo ended');
       navigate('home', true);
     };
 
@@ -1713,27 +1715,59 @@ export default function App() {
                     <p className="text-[10px] text-white/65">{c.relationship}</p>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">
-                  ✓ GPS Received
+                <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/20 text-white">
+                  {sosAcknowledged ? '✓ Acknowledged (Demo)' : 'Awaiting response (Demo)'}
                 </span>
               </div>
             ))}
           </div>
         </div>
 
+        {sosActive && (
+          <div className="rounded-2xl bg-white p-3 text-[#171717] space-y-2 border border-[#EBDDCB]">
+            <p className="text-xs font-bold">Trusted contact response • Demo</p>
+            {sosAcknowledged ? (
+              <p className="text-xs text-emerald-700">Acknowledgement simulated. No real message was sent.</p>
+            ) : sosWaitingSeconds >= 12 ? (
+              <>
+                <p className="text-xs text-[#B42338] font-semibold">No acknowledgement after 12 seconds (simulation). Choose backup assistance:</p>
+                <div className="grid grid-cols-2 gap-2">
+                  <Button size="sm" onClick={() => setSimulatedCallModal({ name: 'Emergency Services (Demo)', number: '999 (Malaysia demo)' })}>Emergency Help</Button>
+                  <Button size="sm" variant="outline" onClick={() => setSimulatedCallModal({ name: 'Hospital Assistance (Demo)', number: 'Select a hospital from Nearby Help' })}>Hospital (Demo)</Button>
+                </div>
+              </>
+            ) : (
+              <p className="text-xs text-[#666666]">Waiting for simulated acknowledgement… {Math.max(0, 12 - sosWaitingSeconds)}s until backup options appear.</p>
+            )}
+            {!sosAcknowledged && (
+              <button type="button" className="text-xs font-semibold underline" onClick={() => setSosAcknowledged(true)}>
+                Simulate contact acknowledgement
+              </button>
+            )}
+          </div>
+        )}
+
         <div className="pt-4 space-y-2.5">
           <Button
             variant="outline"
-            className="w-full bg-white/10 text-white border-white/20 hover:bg-white/20"
+            className="w-full !bg-[#FF002B]/90 !text-[#171717] !border !border-[#FFB1B8]/80 backdrop-blur-md shadow-[0_4px_18px_rgba(255,0,43,0.35)] hover:!bg-[#E60026] font-bold"
             icon={Phone}
             onClick={() =>
               setSimulatedCallModal({
-                name: 'NYU Campus Safety Dispatch',
-                number: '+1 (212) 998-2222',
+                name: 'Emergency Services (Demo)',
+                number: '999 (Malaysia demo)',
               })
             }
           >
-            Simulated Call to Campus Security
+            Simulated Call to Emergency Services
+          </Button>
+          <Button
+            variant="outline"
+            className="w-full !bg-[#FF002B] hover:!bg-[#E60026] !text-black !border !border-[#FFB1B8] backdrop-blur-md shadow-[0_4px_18px_rgba(255,0,43,0.35)] font-bold"
+            icon={HeartPulse}
+            onClick={() => setSimulatedCallModal({ name: 'Hospital Assistance (Demo)', number: 'Select a hospital from Nearby Help' })}
+          >
+            Call Hospital (Demo)
           </Button>
           <Button
             variant="pink"
@@ -2452,7 +2486,7 @@ export default function App() {
         />
         <div className="flex-1 overflow-y-auto px-5 pb-6 space-y-3.5">
           <div className="flex gap-1.5 overflow-x-auto pb-1">
-            {['All', 'Campus Security', 'Safe Havens', 'Police', 'Hospitals'].map((cat) => (
+            {['All', 'Safe Havens', 'Police', 'Hospitals'].map((cat) => (
               <button
                 key={cat}
                 onClick={() => setCategory(cat)}
@@ -2970,20 +3004,6 @@ export default function App() {
           <ToggleSwitch checked={accidentDetectionOn} onChange={setAccidentDetectionOn} label={accidentDetectionOn ? 'Enabled (demo)' : 'Disabled'} description="Enable a simulated accident-detection scenario" />
           <Button className="w-full" disabled={!accidentDetectionOn} onClick={() => startDetectionDemo('Accident')}>Simulate an Accident</Button>
         </Card>
-        {detectionAlert && <Card className="border-2 border-[#E11D48] space-y-3 text-center">
-          <Siren className="w-10 h-10 text-[#E11D48] mx-auto" />
-          <h3 className="font-extrabold text-lg">Possible {detectionAlert} Detected</h3>
-          <p className="text-sm text-[#666666]">Are you safe? Select a response before the simulated alert escalates.</p>
-          <div className="rounded-xl bg-[#FFF0E2] p-3" role="status" aria-live="polite">
-            <p className="text-3xl font-extrabold text-[#B42338]">{detectionSeconds}s</p>
-            <p className="text-xs text-[#494949]">Until simulated SOS escalation</p>
-            <div className="h-2 rounded-full bg-[#EBC6A6] overflow-hidden mt-2"><div className="h-full bg-[#B42338] transition-all duration-1000" style={{width: `${(detectionSeconds / 15) * 100}%`}} /></div>
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <button className="rounded-xl bg-emerald-600 text-white p-3 font-bold" onClick={() => {setDetectionAlert(null);logActivity('sos', 'Detection Cancelled (Demo)', 'User confirmed they are OK', 'Cancelled', 'No real notification was sent.');showToast('False alarm cancelled (demo)');}}>I'm OK</button>
-            <button className="rounded-xl bg-[#E11D48] text-white p-3 font-bold" onClick={() => {setDetectionAlert(null);setSosActive(true);logActivity('sos','Detection Help Requested (Demo)',`${detectionAlert} alert`, 'Active Alert (Simulated)','User requested help from the simulated detection flow. No real notification was sent.');navigate('sos_confirm');}}>Need Help</button>
-          </div>
-        </Card>}
         <p className="text-xs text-[#666666]">No real fall/accident sensing, automatic emergency call, or dispatch is active. The prototype demonstrates the confirmation and escalation screens.</p>
       </div>
     </div>
@@ -3110,6 +3130,25 @@ export default function App() {
                 }`}
               />
             </div>
+
+            {detectionAlert && (
+              <div className="absolute inset-0 z-[70] bg-[#171717]/95 flex flex-col items-center justify-center p-5" role="alertdialog" aria-modal="true" aria-label="Fall or accident detection alert">
+                <div className="w-full bg-white text-[#171717] rounded-3xl p-6 text-center space-y-4 shadow-2xl">
+                  <Siren className="w-12 h-12 text-[#E11D48] mx-auto" />
+                  <h2 className="text-xl font-extrabold">Possible {detectionAlert} Detected!</h2>
+                  <p className="text-sm text-[#666666]">Are you okay? Please respond before the simulated SOS escalation.</p>
+                  <div className="bg-[#FFF0E2] rounded-2xl p-4" role="status" aria-live="polite">
+                    <p className="text-4xl font-extrabold text-[#B42338]">{detectionSeconds}s</p>
+                    <p className="text-xs text-[#494949]">Until simulated SOS escalation</p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button type="button" className="rounded-xl bg-emerald-600 text-white p-3 font-bold" onClick={() => {setDetectionAlert(null);logActivity('sos', 'Detection Cancelled (Demo)', 'User confirmed they are OK', 'Cancelled', 'No real notification was sent.');showToast('False alarm cancelled (demo)');}}>I'm Okay</button>
+                    <button type="button" className="rounded-xl bg-[#E11D48] text-white p-3 font-bold" onClick={() => {setDetectionAlert(null);setSosWaitingSeconds(0);setSosAcknowledged(false);setSosActive(true);logActivity('sos','Detection Help Requested (Demo)',`${detectionAlert} alert`, 'Active Alert (Simulated)','User requested help from the simulated detection flow. No real notification was sent.');navigate('sos_confirm');}}>Need Help</button>
+                  </div>
+                  <p className="text-[11px] text-[#666666]">Prototype overlay only. It cannot appear above other apps or after the browser is closed.</p>
+                </div>
+              </div>
+            )}
 
             {toast && (
               <div className="absolute top-14 left-4 right-4 z-40">
