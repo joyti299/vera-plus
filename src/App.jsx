@@ -78,7 +78,7 @@ const ALL_SCREENS = [
   { id: 'settings', num: '17', name: 'Settings', group: 'Account & Logs' },
   { id: 'notifications', num: '18', name: 'Notification Preferences', group: 'Account & Logs' },
   { id: 'device', num: '19', name: 'Device Connection', group: 'Devices & Detection' },
-  { id: 'detection', num: '20', name: 'Fall & Accident Detection', group: 'Devices & Detection' },
+  { id: 'detection', num: '20', name: 'Fall Detection', group: 'Devices & Detection' },
 ];
 
 const INITIAL_CONTACTS = [
@@ -1415,7 +1415,7 @@ export default function App() {
         </button>
         <p className="text-[10px] text-center text-[#666666] -mt-2">Demo only — tapping this button does not place a real call.</p>
         <div className="grid grid-cols-2 gap-3">
-          <button onClick={() => navigate('detection')} className="rounded-2xl bg-[#FFF0E2] border border-[#EBC6A6] p-3 text-left flex items-center gap-2 font-bold text-xs text-[#171717]"><Activity className="w-5 h-5 text-[#FF6B00]" /> Fall & Accident Detection</button>
+          <button onClick={() => navigate('detection')} className="rounded-2xl bg-[#FFF0E2] border border-[#EBC6A6] p-3 text-left flex items-center gap-2 font-bold text-xs text-[#171717]"><Activity className="w-5 h-5 text-[#FF6B00]" /> Fall Detection </button>
           <button onClick={() => navigate('device')} className="rounded-2xl bg-[#FFF0E2] border border-[#EBC6A6] p-3 text-left flex items-center gap-2 font-bold text-xs text-[#171717]"><Bluetooth className="w-5 h-5 text-[#FF6B00]" /> VERA+ Device</button>
         </div>
         <div>
@@ -2792,7 +2792,7 @@ export default function App() {
             {[
               { label: 'Activity History', icon: Clock, target: 'activity' },
               { label: 'VERA+ Device', icon: Bluetooth, target: 'device' },
-              { label: 'Fall & Accident Detection', icon: Activity, target: 'detection' },
+              { label: 'Fall Detection', icon: Activity, target: 'detection' },
               { label: 'Notification Preferences', icon: Bell, target: 'notifications' },
               { label: 'Safety & App Settings', icon: Settings, target: 'settings' },
             ].map((row) => {
@@ -2994,17 +2994,14 @@ export default function App() {
   // 20. FALL & ACCIDENT DETECTION — simulated alerts
   const renderDetection = () => (
     <div className="flex-1 flex flex-col overflow-hidden">
-      <TopHeader title="Fall & Accident Detection" subtitle="Safety monitoring • simulated prototype" onBack={goBack} />
+      <TopHeader title="Fall Detection" subtitle="Safety monitoring • simulated prototype" onBack={goBack} />
       <div className="flex-1 overflow-y-auto px-5 pb-6 space-y-4 bg-[#FFF9EC]">
         <Card className="space-y-3"><div className="flex items-center gap-3"><Activity className="text-[#FF6B00]"/><div><p className="font-extrabold">Fall Detection</p><p className="text-xs text-[#666666]">Simulated sensor-triggered alert</p></div></div>
           <ToggleSwitch checked={fallDetectionOn} onChange={setFallDetectionOn} label={fallDetectionOn ? 'Enabled (demo)' : 'Disabled'} description="Enable a simulated fall-detection scenario" />
           <Button className="w-full" disabled={!fallDetectionOn} onClick={() => startDetectionDemo('Fall')}>Simulate a Fall</Button>
         </Card>
-        <Card className="space-y-3"><div className="flex items-center gap-3"><Car className="text-[#FF6B00]"/><div><p className="font-extrabold">Accident Detection</p><p className="text-xs text-[#666666]">Simulated impact-detection alert</p></div></div>
-          <ToggleSwitch checked={accidentDetectionOn} onChange={setAccidentDetectionOn} label={accidentDetectionOn ? 'Enabled (demo)' : 'Disabled'} description="Enable a simulated accident-detection scenario" />
-          <Button className="w-full" disabled={!accidentDetectionOn} onClick={() => startDetectionDemo('Accident')}>Simulate an Accident</Button>
-        </Card>
-        <p className="text-xs text-[#666666]">No real fall/accident sensing, automatic emergency call, or dispatch is active. The prototype demonstrates the confirmation and escalation screens.</p>
+        
+        <p className="text-xs text-[#666666]">No real fall sensing, automatic emergency call, or dispatch is active. The prototype demonstrates the confirmation and escalation screens.</p>
       </div>
     </div>
   );
